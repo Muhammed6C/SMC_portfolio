@@ -1,5 +1,5 @@
 # ==============================================================================
-# Multi-stage Dockerfile pour Laravel 11 (PHP 8.3-FPM + Nginx + PostgreSQL)
+# Multi-stage Dockerfile pour Laravel 13 (PHP 8.3-FPM + Nginx + PostgreSQL)
 # Conçu pour un développement local fluide et un déploiement optimisé sur Render
 # ==============================================================================
 

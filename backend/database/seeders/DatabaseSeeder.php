@@ -13,11 +13,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $email = config('admin.email');
+        $password = config('admin.password');
+
+        if (!is_string($email) || $email === '' || !is_string($password) || $password === '') {
+            throw new \RuntimeException('Set ADMIN_EMAIL and ADMIN_PASSWORD before running the seeder.');
+        }
+
         User::firstOrCreate(
-            ['email' => 'admin@portfolio.local'],
+            ['email' => $email],
             [
                 'name' => 'Portfolio Administrator',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make($password),
             ]
         );
     }

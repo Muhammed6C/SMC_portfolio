@@ -21,7 +21,7 @@ if (file_exists(__DIR__.'/../vendor/autoload.php')) {
     header('Content-Type: application/json');
     echo json_encode([
         'status' => 'initialized',
-        'message' => 'Backend Laravel 11 initialisé. Exécutez "composer install" ou lancez "docker compose up".',
+        'message' => 'Backend Laravel 13 initialisé. Exécutez "composer install" ou lancez "docker compose up".',
         'environment' => getenv('APP_ENV') ?: 'local',
         'timestamp' => date('c')
     ], JSON_PRETTY_PRINT);

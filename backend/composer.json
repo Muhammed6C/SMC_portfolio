@@ -1,14 +1,14 @@
 {
     "name": "portfolio/backend-api",
     "type": "project",
-    "description": "Portfolio Full-Stack RESTful API - Laravel 11, Sanctum & Cloudflare R2",
+    "description": "Portfolio Full-Stack RESTful API - Laravel 13, Sanctum & Cloudflare R2",
     "keywords": ["laravel", "api", "portfolio", "sanctum", "r2", "postgresql"],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
-        "laravel/framework": "^11.0",
+        "php": "^8.3",
+        "laravel/framework": "^13.0",
         "laravel/sanctum": "^4.0",
-        "laravel/tinker": "^2.9",
+        "laravel/tinker": "^3.0",
         "league/flysystem-aws-s3-v3": "^3.0"
     },
     "require-dev": {
@@ -44,6 +44,9 @@
         }
     },
     "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
