@@ -1,0 +1,120 @@
+# ==============================================================================
+# Monorepo Portfolio - Docker Compose Development Environment
+# Orchestration locale : Frontend (Vite/React), Backend (Laravel 11),
+# Base de données (PostgreSQL 16) et pgAdmin 4.
+# ==============================================================================
+
+services:
+  # ----------------------------------------------------------------------------
+  # Base de données PostgreSQL 16
+  # ----------------------------------------------------------------------------
+  db:
+    image: postgres:16-alpine
+    container_name: portfolio_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-portfolio}
+      POSTGRES_USER: ${DB_USERNAME:-portfolio_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+    ports:
+      - "${FORWARD_DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - portfolio_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-portfolio_user} -d ${DB_DATABASE:-portfolio}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ----------------------------------------------------------------------------
+  # Backend API - Laravel 11 (PHP 8.3 FPM + Nginx)
+  # ----------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: development
+    container_name: portfolio_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${FORWARD_BACKEND_PORT:-8000}:80"
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      APP_DEBUG: ${APP_DEBUG:-true}
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-portfolio}
+      DB_USERNAME: ${DB_USERNAME:-portfolio_user}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      # Cloudflare R2
+      FILESYSTEM_DISK: ${FILESYSTEM_DISK:-r2}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY}
+      R2_BUCKET: ${R2_BUCKET}
+      R2_ENDPOINT: ${R2_ENDPOINT}
+      R2_URL: ${R2_URL}
+    volumes:
+      - ./backend:/var/www/html
+      - /var/www/html/vendor
+    networks:
+      - portfolio_network
+
+  # ----------------------------------------------------------------------------
+  # Frontend SPA - React 18 / Vite / TypeScript / Tailwind CSS
+  # ----------------------------------------------------------------------------
+  frontend:
+    image: node:20-alpine
+    container_name: portfolio_frontend
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "${FORWARD_FRONTEND_PORT:-5173}:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000/api
+      - VITE_R2_PUBLIC_URL=${R2_URL}
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    networks:
+      - portfolio_network
+
+  # ----------------------------------------------------------------------------
+  # pgAdmin 4 - Interface d'administration pour PostgreSQL (Optionnel)
+  # ----------------------------------------------------------------------------
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: portfolio_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@portfolio.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin123}
+    ports:
+      - "${FORWARD_PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - db
+    networks:
+      - portfolio_network
+
+# ------------------------------------------------------------------------------
+# Réseaux et Volumes persistants
+# ------------------------------------------------------------------------------
+networks:
+  portfolio_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
