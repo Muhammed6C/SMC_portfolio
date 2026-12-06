@@ -1,6 +1,6 @@
 # ==============================================================================
 # Monorepo Portfolio - Docker Compose Development Environment
-# Orchestration locale : Frontend (Vite/React), Backend (Laravel 11),
+# Orchestration locale : Frontend (Vite/React), Backend (Laravel 13),
 # Base de données (PostgreSQL 16) et pgAdmin 4.
 # ==============================================================================
 
@@ -29,7 +29,7 @@ services:
       retries: 5
 
   # ----------------------------------------------------------------------------
-  # Backend API - Laravel 11 (PHP 8.3 FPM + Nginx)
+  # Backend API - Laravel 13 (PHP 8.3 FPM + Nginx)
   # ----------------------------------------------------------------------------
   backend:
     build:
