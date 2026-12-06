@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Trash2, Edit2, Code, UploadCloud } from 'lucide-react';
+import { Plus, Trash2, Code } from 'lucide-react';
 import { adminApi } from '../../services/api';
 import { Project } from '../../types';
 

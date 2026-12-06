@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Mail, Trash2, CheckCircle, Clock } from 'lucide-react';
+import { Mail, Trash2 } from 'lucide-react';
 import { adminApi } from '../../services/api';
 import { Message } from '../../types';
 

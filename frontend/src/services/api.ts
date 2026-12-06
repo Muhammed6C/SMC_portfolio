@@ -4,9 +4,8 @@ import {
   Skill, 
   Experience, 
   ContactMessagePayload, 
-  Message, 
-  AuthResponse,
-  ApiResponse 
+  Message,
+  AuthResponse
 } from '../types';
 
 /**

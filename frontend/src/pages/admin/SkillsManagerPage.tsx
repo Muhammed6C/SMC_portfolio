@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Trash2, Award } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 import { adminApi } from '../../services/api';
 import { Skill } from '../../types';
 
 export const SkillsManagerPage: React.FC = () => {
   const [skills, setSkills] = useState<Skill[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
   const [showModal, setShowModal] = useState<boolean>(false);
 
   const [name, setName] = useState('');
@@ -18,8 +17,6 @@ export const SkillsManagerPage: React.FC = () => {
       setSkills(data);
     } catch (err) {
       console.error(err);
-    } finally {
-      setLoading(false);
     }
   };
 

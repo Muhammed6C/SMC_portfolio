@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { adminApi } from '../../services/api';
 import { Experience } from '../../types';
 
 export const ExperiencesManagerPage: React.FC = () => {
   const [experiences, setExperiences] = useState<Experience[]>([]);
-  const [loading, setLoading] = useState(true);
 
   const fetchExperiences = async () => {
     try {
@@ -13,8 +12,6 @@ export const ExperiencesManagerPage: React.FC = () => {
       setExperiences(data);
     } catch (err) {
       console.error(err);
-    } finally {
-      setLoading(false);
     }
   };
 
