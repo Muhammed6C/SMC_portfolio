@@ -1,15 +1,16 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 // Layouts
-import { Navbar } from './components/layout/Navbar';
+import { Navbar } from './components/Navbar';
 import { Footer } from './components/layout/Footer';
 import { AdminLayout } from './components/layout/AdminLayout';
 import { ProtectedRoute } from './components/layout/ProtectedRoute';
 
 // Public Pages
-import { HomePage } from './pages/public/HomePage';
+import { Home } from './pages/Home';
 import { ProjectsPage } from './pages/public/ProjectsPage';
 import { SkillsPage } from './pages/public/SkillsPage';
 import { ExperiencesPage } from './pages/public/ExperiencesPage';
@@ -25,7 +26,7 @@ import { MessagesManagerPage } from './pages/admin/MessagesManagerPage';
 
 const PublicLayout: React.FC = () => {
   return (
-    <div className="flex flex-col min-h-screen bg-slate-950 text-slate-100">
+    <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-[#09090B] dark:bg-[#09090B] dark:text-[#FAFAFA]">
       <Navbar />
       <main className="flex-1">
         <Outlet />
@@ -37,12 +38,13 @@ const PublicLayout: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
           {/* Espace Public */}
           <Route element={<PublicLayout />}>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<Home />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/skills" element={<SkillsPage />} />
             <Route path="/experiences" element={<ExperiencesPage />} />
@@ -66,9 +68,10 @@ export const App: React.FC = () => {
 
           {/* Fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 };
 
