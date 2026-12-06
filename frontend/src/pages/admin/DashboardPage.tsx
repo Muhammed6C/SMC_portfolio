@@ -106,7 +106,7 @@ export const DashboardPage: React.FC = () => {
         <h2 className="text-base font-semibold text-white">État de l'Infrastructure</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
           <div className="p-3 bg-slate-950 rounded border border-slate-800">
-            <span className="text-slate-500">Moteur Backend :</span> <span className="text-emerald-400">Laravel 11 REST API</span>
+            <span className="text-slate-500">Moteur Backend :</span> <span className="text-emerald-400">Laravel 13 REST API</span>
           </div>
           <div className="p-3 bg-slate-950 rounded border border-slate-800">
             <span className="text-slate-500">Stockage Médias :</span> <span className="text-indigo-400">Cloudflare R2 Bucket</span>

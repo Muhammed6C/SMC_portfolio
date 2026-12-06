@@ -2,22 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Code, Layers, ShieldCheck, Database, Cloud } from 'lucide-react';
 import { publicApi } from '../../services/api';
-import { Project, Skill } from '../../types';
+import { Project } from '../../types';
 
 export const HomePage: React.FC = () => {
   const [featuredProjects, setFeaturedProjects] = useState<Project[]>([]);
-  const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [projRes, skillRes] = await Promise.all([
-          publicApi.getProjects(),
-          publicApi.getSkills(),
-        ]);
+        const projRes = await publicApi.getProjects();
         setFeaturedProjects(projRes.filter(p => p.featured).slice(0, 3));
-        setSkills(skillRes.slice(0, 8));
       } catch (err) {
         console.error('Erreur de chargement des données d\'accueil', err);
       } finally {
@@ -45,7 +40,7 @@ export const HomePage: React.FC = () => {
             </span>
           </h1>
           <p className="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto">
-            Conception d'architectures résilientes, d'APIs performantes en Laravel 11 et d'interfaces web réactives avec React & TypeScript.
+            Conception d'architectures résilientes, d'APIs performantes en Laravel 13 et d'interfaces web réactives avec React & TypeScript.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-4">
             <Link
