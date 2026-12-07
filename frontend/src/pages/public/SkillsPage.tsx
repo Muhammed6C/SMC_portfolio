@@ -26,8 +26,8 @@ export const SkillsPage: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 py-12 space-y-12">
       <div className="space-y-3">
-        <h1 className="text-3xl font-extrabold text-white">Compétences Techniques</h1>
-        <p className="text-slate-400 text-base max-w-2xl">
+        <h1 className="page-title text-3xl font-extrabold">Compétences Techniques</h1>
+        <p className="page-muted text-base max-w-2xl">
           Aperçu de mes expertises techniques, outils DevOps et pratiques d'ingénierie logicielle.
         </p>
       </div>
@@ -35,7 +35,7 @@ export const SkillsPage: React.FC = () => {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-48 rounded-xl bg-slate-900 animate-pulse border border-slate-800" />
+            <div key={i} className="surface h-48 rounded-xl animate-pulse" />
           ))}
         </div>
       ) : (
@@ -43,9 +43,9 @@ export const SkillsPage: React.FC = () => {
           {categories.map((category) => (
             <div
               key={category}
-              className="p-6 rounded-xl bg-slate-900/60 border border-slate-800 space-y-5"
+              className="surface p-6 rounded-xl space-y-5"
             >
-              <h2 className="text-lg font-bold text-indigo-400 border-b border-slate-800 pb-3">
+              <h2 className="text-lg font-bold text-indigo-600 dark:text-indigo-400 border-b border-[#E4E4E7] dark:border-[#27272A] pb-3">
                 {category}
               </h2>
               <div className="space-y-4">
@@ -54,12 +54,12 @@ export const SkillsPage: React.FC = () => {
                   .map((skill) => (
                     <div key={skill.id} className="space-y-1.5">
                       <div className="flex justify-between text-sm">
-                        <span className="font-medium text-slate-200">{skill.name}</span>
-                        <span className="text-slate-500 font-mono">{skill.proficiency}%</span>
+                        <span className="page-title font-medium">{skill.name}</span>
+                        <span className="page-muted font-mono">{skill.proficiency}%</span>
                       </div>
-                      <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                      <div className="w-full h-2 rounded-full bg-[#E4E4E7] dark:bg-[#27272A] overflow-hidden">
                         <div
-                          className="h-full bg-indigo-500 rounded-full transition-all duration-500"
+                          className="h-full bg-[#09090B] dark:bg-[#B7FF45] rounded-full transition-all duration-500"
                           style={{ width: `${skill.proficiency}%` }}
                         />
                       </div>
