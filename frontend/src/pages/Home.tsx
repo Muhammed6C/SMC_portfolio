@@ -1,9 +1,14 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Github, Linkedin } from 'lucide-react';
+import { ArrowUpRight, Github, Gitlab, Linkedin } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { publicApi } from '../services/api';
 import { Project, Skill } from '../types';
 import { useTheme } from '../context/ThemeContext';
+import { ScrollReveal } from '../components/ScrollReveal';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const architecturePillars = [
   {
@@ -22,13 +27,17 @@ const architecturePillars = [
 
 export const Home: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
+  const heroSceneRef = useRef<HTMLDivElement>(null);
+  const heroTitleRef = useRef<HTMLHeadingElement>(null);
+  const heroPortraitRef = useRef<HTMLImageElement>(null);
+  const heroDescriptionRef = useRef<HTMLDivElement>(null);
+  const heroDescriptionItemsRef = useRef<HTMLParagraphElement[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
   const [projectsLoading, setProjectsLoading] = useState(true);
   const [skillsLoading, setSkillsLoading] = useState(true);
   const [projectsError, setProjectsError] = useState(false);
   const [skillsError, setSkillsError] = useState(false);
-  const [portraitFailed, setPortraitFailed] = useState(false);
 
   const loadProjects = useCallback(async () => {
     setProjectsLoading(true);
@@ -63,105 +72,140 @@ export const Home: React.FC = () => {
     void loadSkills();
   }, [loadProjects, loadSkills]);
 
+  useLayoutEffect(() => {
+    const scene = heroSceneRef.current;
+    const title = heroTitleRef.current;
+    const portrait = heroPortraitRef.current;
+    const description = heroDescriptionRef.current;
+    const descriptionItems = heroDescriptionItemsRef.current;
+
+    if (!scene || !title || !portrait || !description || descriptionItems.length === 0) return;
+
+    const context = gsap.context(() => {
+      const media = gsap.matchMedia();
+
+      media.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+        gsap.set(description, { autoAlpha: 0, y: 28 });
+        gsap.set(descriptionItems, { autoAlpha: 0, y: 18 });
+
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: scene,
+            start: 'top top+=64',
+            end: '+=900',
+            scrub: 0.8,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        timeline
+          .to(title, { autoAlpha: 0.2, y: -42, duration: 1 }, 0)
+          .to(portrait, { scale: 0.7, xPercent: -4, y: 18, duration: 1 }, 0)
+          .to(description, { autoAlpha: 1, y: 0, duration: 0.45 }, 0.32)
+          .to(descriptionItems, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.12 }, 0.46);
+
+        return () => {
+          timeline.scrollTrigger?.kill();
+        };
+      });
+
+      return () => media.revert();
+    }, scene);
+
+    return () => context.revert();
+  }, []);
+
   const skillCategories = Array.from(new Set(skills.map((skill) => skill.category)));
 
   return (
     <div className="bg-[#FAFAFA] text-[#09090B] dark:bg-[#09090B] dark:text-[#FAFAFA]">
-      <section className="mx-auto max-w-[1600px] px-4 pb-10 pt-8 sm:px-6 lg:px-8 lg:pb-16 lg:pt-12">
-        <div className="relative min-h-[620px] overflow-hidden lg:min-h-[760px]">
-          <div className="relative z-10 flex min-h-[500px] items-start justify-center pt-10 sm:min-h-[560px] sm:pt-14 lg:min-h-[630px] lg:pt-16">
+      <section className="mx-auto max-w-[1600px] px-4 pt-8 sm:px-6 lg:px-8">
+        <div ref={heroSceneRef} className="relative min-h-[570px] overflow-hidden border-b border-[#E4E4E7] sm:min-h-[628px] dark:border-[#27272A] lg:min-h-[703px]">
+          <div className="relative z-10 flex justify-center pt-24 sm:pt-16">
             <h1
-              className="w-full whitespace-nowrap text-center font-display text-[clamp(4.5rem,15vw,15rem)] font-black leading-[0.78] tracking-tighter text-[#09090B] dark:text-[#FAFAFA]"
+              ref={heroTitleRef}
+              className="w-full whitespace-nowrap text-center font-display text-[11.5vw] font-black uppercase leading-none tracking-tighter text-[#09090B] dark:text-[#FAFAFA] lg:text-[10.5rem]"
               aria-label="Muhammed 6C"
             >
               MUHAMMED 6C
             </h1>
           </div>
 
-          <div className="pointer-events-none absolute bottom-28 left-1/2 z-20 h-[460px] -translate-x-1/2 sm:h-[520px] lg:bottom-24 lg:h-[610px]">
-            {!portraitFailed ? (
-              <img
-                src="/images/portrait-m6c.png"
-                alt="Portrait de Muhammed 6C"
-                onError={() => setPortraitFailed(true)}
-                className="h-full w-auto object-contain object-bottom grayscale contrast-[1.25]"
-              />
-            ) : (
-              <div className="flex h-full aspect-[3/4] items-end justify-center">
-                <div className="flex h-[78%] w-[78%] items-center justify-center rounded-t-full border border-[#E4E4E7] bg-[#FFFFFF] font-display text-6xl font-black text-[#09090B] dark:border-[#27272A] dark:bg-[#121215] dark:text-[#FAFAFA]">
-                  M6C
-                </div>
-              </div>
-            )}
+          <img
+            ref={heroPortraitRef}
+            src="/images/hero-portrait.png"
+            alt="Portrait de Muhammed 6C"
+            onLoad={() => ScrollTrigger.refresh()}
+            className="pointer-events-none absolute bottom-0 left-1/2 z-20 h-auto w-full max-w-[580px] -translate-x-1/2 object-contain object-bottom grayscale lg:max-w-[610px]"
+          />
+
+          <div
+            ref={heroDescriptionRef}
+            className="absolute left-0 top-1/2 z-30 hidden w-[min(31rem,38%)] -translate-y-1/2 lg:block"
+          >
+            <p
+              ref={(node) => { if (node) heroDescriptionItemsRef.current[0] = node; }}
+              className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#52525B] dark:text-[#A1A1AA]"
+            >
+              Profil
+            </p>
+            <p
+              ref={(node) => { if (node) heroDescriptionItemsRef.current[1] = node; }}
+              className="text-2xl font-semibold leading-tight text-[#09090B] dark:text-[#FAFAFA] xl:text-3xl"
+            >
+              Étudiant en Licence 3 de génie informatique, option génie logiciel.
+            </p>
+            <p
+              ref={(node) => { if (node) heroDescriptionItemsRef.current[2] = node; }}
+              className="mt-5 max-w-md text-sm leading-6 text-[#52525B] dark:text-[#A1A1AA]"
+            >
+              Je conçois, développe et déploie des applications web full-stack, de la modélisation UML à la mise en production avec Docker, CI/CD et VPS.
+            </p>
           </div>
 
           <button
             type="button"
             onClick={toggleTheme}
-            className="absolute right-0 top-0 z-30 hidden items-center gap-2 border-b border-[#09090B] pb-1 text-xs font-medium text-[#52525B] dark:border-[#FAFAFA] dark:text-[#A1A1AA] sm:flex"
+            className="absolute right-0 top-0 z-30 hidden border-b border-[#09090B] pb-1 text-xs font-medium text-[#52525B] dark:border-[#FAFAFA] dark:text-[#A1A1AA] sm:block"
             aria-label={theme === 'light' ? 'Activer le thème sombre' : 'Activer le thème clair'}
           >
             {theme === 'light' ? 'Mode sombre' : 'Mode clair'}
-            {theme === 'light' ? <ArrowUpRight size={14} /> : <ArrowUpRight size={14} />}
           </button>
+        </div>
 
-          <div className="absolute inset-x-0 bottom-0 z-30 grid grid-cols-1 gap-6 border-t border-[#E4E4E7] bg-[#FAFAFA]/95 py-5 backdrop-blur-sm dark:border-[#27272A] dark:bg-[#09090B]/95 md:grid-cols-[1fr_0.9fr_1fr] md:items-end lg:gap-10">
-            <div className="max-w-sm">
-              <p className="text-sm font-semibold leading-snug text-[#09090B] dark:text-[#FAFAFA]">
-                Software Engineer &amp; Architecte Web Full-Stack
-              </p>
-              <p className="mt-2 max-w-sm text-sm leading-6 text-[#52525B] dark:text-[#A1A1AA]">
-                Conception d'applications robustes avec React, TypeScript, Laravel 13,
-                PostgreSQL et Docker.
-              </p>
-            </div>
+        <div className="grid gap-6 border-t border-[#E4E4E7] py-6 dark:border-[#27272A] lg:grid-cols-[minmax(0,1.35fr)_auto_minmax(0,1fr)] lg:items-end lg:gap-10">
+          <p className="max-w-xl text-sm leading-6 text-[#52525B] dark:text-[#A1A1AA]">
+            Étudiant en Licence 3 de génie informatique, option génie logiciel, je conçois, développe et déploie des applications web full-stack, de la modélisation UML à la mise en production avec Docker, CI/CD et VPS.
+          </p>
 
-            <div className="flex flex-wrap items-center gap-3 md:justify-center">
-              <Link
-                to="/projects"
-                className="inline-flex h-11 items-center justify-center bg-[#09090B] px-5 text-sm font-semibold text-[#FAFAFA] transition-opacity hover:opacity-80 dark:bg-[#FAFAFA] dark:text-[#09090B]"
-              >
-                Explorer mes projets
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex h-11 items-center justify-center border border-[#E4E4E7] px-5 text-sm font-semibold text-[#09090B] transition-colors hover:border-[#09090B] dark:border-[#27272A] dark:text-[#FAFAFA] dark:hover:border-[#A1A1AA]"
-              >
-                Me contacter
-              </Link>
-            </div>
+          <nav aria-label="Actions principales" className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link to="/projects" className="text-link">
+              Voir mes projets <ArrowUpRight size={16} />
+            </Link>
+            <Link to="/contact" className="text-link text-[#52525B] dark:text-[#A1A1AA]">
+              Me contacter <ArrowUpRight size={16} />
+            </Link>
+          </nav>
 
-            <div className="md:text-right">
-              <div className="flex items-center gap-2 text-sm text-[#52525B] md:justify-end dark:text-[#A1A1AA]">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-                Disponible pour opportunités &amp; projets
-              </div>
-              <div className="mt-3 flex items-center gap-4 md:justify-end">
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-[#52525B] transition-colors hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]"
-                >
-                  <Github size={15} /> GitHub
-                </a>
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-[#52525B] transition-colors hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]"
-                >
-                  <Linkedin size={15} /> LinkedIn
-                </a>
-              </div>
-            </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3 lg:justify-end">
+            <a href="https://github.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-[#52525B] transition-colors hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]">
+              <Github size={16} aria-hidden="true" /> GitHub
+            </a>
+            <a href="https://gitlab.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-[#52525B] transition-colors hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]">
+              <Gitlab size={16} aria-hidden="true" /> GitLab
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-[#52525B] transition-colors hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]">
+              <Linkedin size={16} aria-hidden="true" /> LinkedIn
+            </a>
           </div>
         </div>
       </section>
 
       <section className="border-t border-[#E4E4E7] py-16 dark:border-[#27272A] sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[#E4E4E7] pb-6 dark:border-[#27272A] sm:flex-row sm:items-end">
+          <ScrollReveal className="mb-10 flex flex-col justify-between gap-4 border-b border-[#E4E4E7] pb-6 dark:border-[#27272A] sm:flex-row sm:items-end">
             <div>
               <p className="mb-2 text-xs uppercase tracking-[0.2em] text-[#52525B] dark:text-[#A1A1AA]">
                 Sélection 01
@@ -179,7 +223,7 @@ export const Home: React.FC = () => {
             >
               Voir tous les projets <ArrowUpRight size={16} />
             </Link>
-          </div>
+          </ScrollReveal>
 
           {projectsLoading ? (
             <ProjectSkeleton />
@@ -203,7 +247,7 @@ export const Home: React.FC = () => {
       <section className="border-t border-[#E4E4E7] py-16 dark:border-[#27272A] sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
-            <div>
+            <ScrollReveal>
               <p className="mb-3 text-xs uppercase tracking-[0.2em] text-[#52525B] dark:text-[#A1A1AA]">
                 Approche système
               </p>
@@ -228,9 +272,9 @@ export const Home: React.FC = () => {
                   </article>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div>
+            <ScrollReveal delay={100}>
               <p className="mb-3 text-xs uppercase tracking-[0.2em] text-[#52525B] dark:text-[#A1A1AA]">
                 Compétences maîtrisées
               </p>
@@ -295,7 +339,7 @@ export const Home: React.FC = () => {
                   ))}
                 </div>
               )}
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
