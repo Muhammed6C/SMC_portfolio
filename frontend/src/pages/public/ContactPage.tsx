@@ -41,23 +41,23 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="max-w-2xl mx-auto px-4 py-12 space-y-8">
       <div className="space-y-3 text-center">
-        <h1 className="text-3xl font-extrabold text-white">Contact & Collaboration</h1>
-        <p className="text-slate-400 text-base">
+        <h1 className="page-title text-3xl font-extrabold">Contact & Collaboration</h1>
+        <p className="page-muted text-base">
           Un projet à concrétiser, un besoin d'expertise architecture ou une proposition de poste ? Échangeons.
         </p>
       </div>
 
-      <div className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl">
+      <div className="surface p-8 rounded-2xl shadow-xl">
         {status === 'success' ? (
           <div className="text-center py-12 space-y-4">
             <CheckCircle2 size={48} className="text-emerald-400 mx-auto" />
-            <h3 className="text-xl font-bold text-white">Message envoyé !</h3>
-            <p className="text-slate-400 text-sm max-w-md mx-auto">
+            <h3 className="page-title text-xl font-bold">Message envoyé !</h3>
+            <p className="page-muted text-sm max-w-md mx-auto">
               Merci pour votre message. Je vous répondrai dans les plus brefs délais sur votre adresse email.
             </p>
             <button
               onClick={() => setStatus('idle')}
-              className="mt-4 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-sm rounded-lg transition-colors"
+              className="mt-4 px-4 py-2 surface-subtle page-title text-sm rounded-lg transition-colors"
             >
               Envoyer un autre message
             </button>
@@ -73,7 +73,7 @@ export const ContactPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <label className="page-muted text-xs font-semibold uppercase tracking-wider">
                   Nom complet *
                 </label>
                 <input
@@ -83,12 +83,12 @@ export const ContactPage: React.FC = () => {
                   value={formData.sender_name}
                   onChange={handleChange}
                   placeholder="ex: Jean Dupont"
-                  className="w-full px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-white placeholder-slate-600 text-sm outline-none transition-colors"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#D4D4D8] bg-white text-[#09090B] placeholder-[#A1A1AA] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm outline-none transition-colors dark:border-[#3F3F46] dark:bg-[#09090B] dark:text-white dark:placeholder-[#71717A]"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <label className="page-muted text-xs font-semibold uppercase tracking-wider">
                   Adresse email *
                 </label>
                 <input
@@ -98,13 +98,13 @@ export const ContactPage: React.FC = () => {
                   value={formData.sender_email}
                   onChange={handleChange}
                   placeholder="jean.dupont@example.com"
-                  className="w-full px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-white placeholder-slate-600 text-sm outline-none transition-colors"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#D4D4D8] bg-white text-[#09090B] placeholder-[#A1A1AA] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm outline-none transition-colors dark:border-[#3F3F46] dark:bg-[#09090B] dark:text-white dark:placeholder-[#71717A]"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <label className="page-muted text-xs font-semibold uppercase tracking-wider">
                 Sujet
               </label>
               <input
@@ -113,12 +113,12 @@ export const ContactPage: React.FC = () => {
                 value={formData.subject}
                 onChange={handleChange}
                 placeholder="ex: Proposition d'opportunité Full-Stack / Mission"
-                className="w-full px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-white placeholder-slate-600 text-sm outline-none transition-colors"
+                className="w-full px-4 py-2.5 rounded-lg border border-[#D4D4D8] bg-white text-[#09090B] placeholder-[#A1A1AA] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm outline-none transition-colors dark:border-[#3F3F46] dark:bg-[#09090B] dark:text-white dark:placeholder-[#71717A]"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <label className="page-muted text-xs font-semibold uppercase tracking-wider">
                 Message *
               </label>
               <textarea
@@ -128,7 +128,7 @@ export const ContactPage: React.FC = () => {
                 value={formData.content}
                 onChange={handleChange}
                 placeholder="Détaillez vos besoins ou votre proposition..."
-                className="w-full px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-white placeholder-slate-600 text-sm outline-none transition-colors resize-none"
+                className="w-full px-4 py-2.5 rounded-lg border border-[#D4D4D8] bg-white text-[#09090B] placeholder-[#A1A1AA] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm outline-none transition-colors resize-none dark:border-[#3F3F46] dark:bg-[#09090B] dark:text-white dark:placeholder-[#71717A]"
               />
             </div>
 
