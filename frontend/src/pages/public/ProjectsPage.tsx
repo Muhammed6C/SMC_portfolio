@@ -34,8 +34,8 @@ export const ProjectsPage: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 py-12 space-y-10">
       <div className="space-y-3">
-        <h1 className="text-3xl font-extrabold text-white">Réalisations & Projets</h1>
-        <p className="text-slate-400 text-base max-w-2xl">
+        <h1 className="page-title text-3xl font-extrabold">Réalisations & Projets</h1>
+        <p className="page-muted text-base max-w-2xl">
           Parcourez l'ensemble des applications et infrastructures conçues en environnement de production.
         </p>
       </div>
@@ -48,7 +48,7 @@ export const ProjectsPage: React.FC = () => {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               selectedTech === 'all'
                 ? 'bg-indigo-600 text-white'
-                : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                : 'surface page-muted hover:text-[#09090B] dark:hover:text-[#FAFAFA]'
             }`}
           >
             Tous les projets ({projects.length})
@@ -60,7 +60,7 @@ export const ProjectsPage: React.FC = () => {
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 selectedTech === tech
                   ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                : 'surface page-muted hover:text-[#09090B] dark:hover:text-[#FAFAFA]'
               }`}
             >
               {tech}
@@ -72,11 +72,11 @@ export const ProjectsPage: React.FC = () => {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="h-72 rounded-xl bg-slate-900 animate-pulse border border-slate-800" />
+            <div key={i} className="surface h-72 rounded-xl animate-pulse" />
           ))}
         </div>
       ) : filteredProjects.length === 0 ? (
-        <div className="text-center py-20 text-slate-500">
+        <div className="page-muted text-center py-20">
           Aucun projet ne correspond à cette technologie pour le moment.
         </div>
       ) : (
@@ -84,7 +84,7 @@ export const ProjectsPage: React.FC = () => {
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="rounded-xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all overflow-hidden flex flex-col justify-between"
+              className="surface rounded-xl transition-all overflow-hidden flex flex-col justify-between hover:-translate-y-1 hover:shadow-xl"
             >
               <div>
                 {project.thumbnail_url ? (
@@ -94,19 +94,19 @@ export const ProjectsPage: React.FC = () => {
                     className="h-48 w-full object-cover"
                   />
                 ) : (
-                  <div className="h-48 w-full bg-slate-800 flex items-center justify-center text-slate-600">
+                  <div className="surface-subtle h-48 w-full flex items-center justify-center text-[#71717A]">
                     <Code size={36} />
                   </div>
                 )}
                 <div className="p-6 space-y-3">
-                  <h2 className="text-lg font-bold text-white">{project.title}</h2>
-                  <p className="text-sm text-slate-400 line-clamp-3">{project.summary}</p>
+                  <h2 className="page-title text-lg font-bold">{project.title}</h2>
+                  <p className="page-muted text-sm line-clamp-3">{project.summary}</p>
                   
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {project.technologies?.map((tech, idx) => (
                       <span
                         key={idx}
-                        className="text-xs px-2 py-0.5 rounded bg-slate-800 text-indigo-300 font-mono"
+                        className="text-xs px-2 py-0.5 rounded surface-subtle text-[#3F3F46] dark:text-[#C4B5FD] font-mono"
                       >
                         {tech}
                       </span>
@@ -115,8 +115,8 @@ export const ProjectsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-6 pt-0 border-t border-slate-800/60 mt-4 flex items-center justify-between">
-                <span className="text-xs text-slate-500 font-mono">
+              <div className="p-6 pt-0 border-t border-[#E4E4E7] dark:border-[#27272A] mt-4 flex items-center justify-between">
+                <span className="page-muted text-xs font-mono">
                   {project.featured ? '⭐ Mis en avant' : 'Projet'}
                 </span>
                 <div className="flex items-center gap-3">
@@ -125,7 +125,7 @@ export const ProjectsPage: React.FC = () => {
                       href={project.github_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-slate-400 hover:text-white transition-colors"
+                      className="page-muted hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors"
                       title="Code Source"
                     >
                       <Github size={18} />
