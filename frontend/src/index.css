@@ -11,9 +11,80 @@
     @apply min-h-screen bg-[#FAFAFA] text-[#09090B] font-sans antialiased;
   }
 
+  ::selection {
+    background: #b7ff45;
+    color: #09090B;
+  }
+
   .dark body {
     @apply bg-[#09090B] text-[#FAFAFA];
   }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#52525B] dark:text-[#A1A1AA];
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-2 border-b border-current pb-1 text-sm font-semibold transition-all hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09090B] focus-visible:ring-offset-4 dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B];
+  }
+
+  .page-title {
+    @apply text-[#09090B] dark:text-[#FAFAFA];
+  }
+
+  .page-muted {
+    @apply text-[#52525B] dark:text-[#A1A1AA];
+  }
+
+  .surface {
+    @apply border border-[#E4E4E7] bg-white dark:border-[#27272A] dark:bg-[#121215];
+  }
+
+  .surface-subtle {
+    @apply bg-[#F4F4F5] dark:bg-[#18181B];
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-word {
+    animation: hero-word-in 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-portrait {
+    animation: hero-portrait-in 1000ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes hero-word-in {
+  from { opacity: 0; transform: translateY(0.28em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-portrait-in {
+  from { clip-path: inset(100% 0 0 0); transform: translate(-50%, 8%); }
+  to { clip-path: inset(0 0 0 0); transform: translate(-50%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal { opacity: 1; transform: none; }
 }
 
 /* Custom scrollbar */
