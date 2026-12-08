@@ -34,6 +34,7 @@ export const Home: React.FC = () => {
   const heroDescriptionRef = useRef<HTMLDivElement>(null);
   const heroDescriptionItemsRef = useRef<HTMLParagraphElement[]>([]);
   const heroActionsRef = useRef<HTMLDivElement>(null);
+  const heroSocialsRef = useRef<HTMLDivElement>(null);
   const [projects, setProjects] = useState<Project[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
   const [projectsLoading, setProjectsLoading] = useState(true);
@@ -82,8 +83,9 @@ export const Home: React.FC = () => {
     const description = heroDescriptionRef.current;
     const descriptionItems = heroDescriptionItemsRef.current;
     const actions = heroActionsRef.current;
+    const socials = heroSocialsRef.current;
 
-    if (!pin || !scene || !title || !portrait || !description || !actions || descriptionItems.length === 0) return;
+    if (!pin || !scene || !title || !portrait || !description || !actions || !socials || descriptionItems.length === 0) return;
 
     const context = gsap.context(() => {
       const media = gsap.matchMedia();
@@ -92,6 +94,7 @@ export const Home: React.FC = () => {
         gsap.set(description, { autoAlpha: 0, y: 28 });
         gsap.set(descriptionItems, { autoAlpha: 0, y: 18 });
         gsap.set(actions, { autoAlpha: 0, y: 18 });
+        gsap.set(socials, { autoAlpha: 0, x: 12 });
 
         const timeline = gsap.timeline({
           scrollTrigger: {
@@ -110,7 +113,8 @@ export const Home: React.FC = () => {
           .to(portrait, { scale: 0.7, xPercent: 21, y: -86, duration: 1 }, 0)
           .to(description, { autoAlpha: 1, y: 0, duration: 0.45 }, 0.32)
           .to(descriptionItems, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.12 }, 0.46)
-          .to(actions, { autoAlpha: 1, y: 0, duration: 0.42 }, 0.62);
+          .to(actions, { autoAlpha: 1, y: 0, duration: 0.42 }, 0.62)
+          .to(socials, { autoAlpha: 1, x: 0, duration: 0.42 }, 0.62);
 
         return () => {
           timeline.scrollTrigger?.kill();
@@ -186,6 +190,39 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
+          <div
+            ref={heroSocialsRef}
+            className="relative z-10 mx-auto mt-6 flex w-fit items-center gap-6 lg:absolute lg:right-9 lg:top-1/2 lg:mt-0 lg:-translate-y-1/2 lg:flex-col lg:gap-6"
+          >
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="text-[#52525B] transition-colors hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]"
+            >
+              <Github size={20} aria-hidden="true" />
+            </a>
+            <a
+              href="https://gitlab.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitLab"
+              className="text-[#52525B] transition-colors hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]"
+            >
+              <Gitlab size={20} aria-hidden="true" />
+            </a>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="text-[#52525B] transition-colors hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]"
+            >
+              <Linkedin size={20} aria-hidden="true" />
+            </a>
+          </div>
+
           <button
             type="button"
             onClick={toggleTheme}
@@ -197,17 +234,6 @@ export const Home: React.FC = () => {
         </div>
 
         <div className="grid gap-6 border-t border-[#E4E4E7] py-6 dark:border-[#27272A] lg:grid-cols-[minmax(0,1.35fr)_auto_minmax(0,1fr)] lg:items-end lg:gap-10">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-3 lg:justify-end">
-            <a href="https://github.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-[#52525B] transition-colors hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]">
-              <Github size={16} aria-hidden="true" /> GitHub
-            </a>
-            <a href="https://gitlab.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-[#52525B] transition-colors hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]">
-              <Gitlab size={16} aria-hidden="true" /> GitLab
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-[#52525B] transition-colors hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]">
-              <Linkedin size={16} aria-hidden="true" /> LinkedIn
-            </a>
-          </div>
         </div>
       </section>
 
