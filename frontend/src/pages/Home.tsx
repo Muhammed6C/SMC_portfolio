@@ -236,9 +236,6 @@ export const Home: React.FC = () => {
             {theme === 'light' ? 'Mode sombre' : 'Mode clair'}
           </button>
         </div>
-
-        <div className="grid gap-6 border-t border-[#E4E4E7] py-6 dark:border-[#27272A] lg:grid-cols-[minmax(0,1.35fr)_auto_minmax(0,1fr)] lg:items-end lg:gap-10">
-        </div>
       </section>
 
       <section className="border-t border-[#E4E4E7] py-16 dark:border-[#27272A] sm:py-20 lg:py-24">
