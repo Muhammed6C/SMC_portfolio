@@ -7,6 +7,7 @@ import { publicApi } from '../services/api';
 import { Project, Skill } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { ScrollReveal } from '../components/ScrollReveal';
+import { AboutSection } from '../components/AboutSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -238,12 +239,14 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
+      <AboutSection theme={theme} />
+
       <section className="border-t border-[#E4E4E7] py-16 dark:border-[#27272A] sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="mb-10 flex flex-col justify-between gap-4 border-b border-[#E4E4E7] pb-6 dark:border-[#27272A] sm:flex-row sm:items-end">
             <div>
               <p className="mb-2 text-xs uppercase tracking-[0.2em] text-[#52525B] dark:text-[#A1A1AA]">
-                Sélection 01
+                Sélection 02
               </p>
               <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl">
                 Projets Sélectionnés
