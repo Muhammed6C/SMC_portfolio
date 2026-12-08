@@ -1,8 +1,6 @@
-import React, { MutableRefObject, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import React, { MutableRefObject, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Html, useGLTF, useProgress } from '@react-three/drei';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Box3, Object3D, Vector3 } from 'three';
@@ -95,7 +93,6 @@ export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
     };
   }, []);
 
-
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const stage = canvasStageRef.current;
@@ -142,7 +139,7 @@ export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
       {isDesktop && <div ref={canvasStageRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0"><div className="sticky top-0 h-screen"><AboutScene cameraState={cameraState} theme={theme} /></div></div>}
       <div className="flex min-h-screen items-center px-4 py-16 sm:px-6 lg:sticky lg:top-0 lg:px-8">
         <div className="relative z-10 mx-auto w-full max-w-7xl">
-          <div className="relative min-h-[26rem] max-w-xl overflow-hidden rounded-2xl border border-[#E4E4E7]/80 bg-[#FAFAFA]/82 p-6 shadow-[0_16px_60px_rgba(9,9,11,0.08)] backdrop-blur-md dark:border-[#3F3F46]/80 dark:bg-[#09090B]/78 dark:shadow-[0_16px_60px_rgba(0,0,0,0.32)] sm:p-8 lg:h-[24rem] lg:min-h-0 lg:max-w-md">
+          <div className="relative min-h-[26rem] max-w-xl overflow-hidden rounded-2xl border border-[#E4E4E7]/80 bg-[#FAFAFA]/82 p-6 shadow-[0_16px_60px_rgba(9,9,11,0.08)] backdrop-blur-md dark:border-[#3F3F46]/80 dark:bg-[#09090B]/78 dark:shadow-[0_16px_60px_rgba(0,0,0,0.32)] sm:p-8 lg:h-[24rem] lg:w-[26rem] lg:min-h-0 lg:max-w-md">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#52525B] dark:text-[#A1A1AA]">01 — À propos</p>
             <div
               ref={blockOneRef}
