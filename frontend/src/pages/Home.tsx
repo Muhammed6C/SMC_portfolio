@@ -197,15 +197,6 @@ export const Home: React.FC = () => {
         </div>
 
         <div className="grid gap-6 border-t border-[#E4E4E7] py-6 dark:border-[#27272A] lg:grid-cols-[minmax(0,1.35fr)_auto_minmax(0,1fr)] lg:items-end lg:gap-10">
-          <nav aria-label="Actions principales" className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Link to="/projects" className="text-link">
-              Voir mes projets <ArrowUpRight size={16} />
-            </Link>
-            <Link to="/contact" className="text-link text-[#52525B] dark:text-[#A1A1AA]">
-              Me contacter <ArrowUpRight size={16} />
-            </Link>
-          </nav>
-
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3 lg:justify-end">
             <a href="https://github.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-[#52525B] transition-colors hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]">
               <Github size={16} aria-hidden="true" /> GitHub
