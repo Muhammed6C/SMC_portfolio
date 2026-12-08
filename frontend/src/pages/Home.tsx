@@ -149,17 +149,17 @@ export const Home: React.FC = () => {
 
           <div
             ref={heroDescriptionRef}
-            className="absolute left-0 top-1/2 z-30 hidden w-[min(31rem,38%)] -translate-y-1/2 lg:block"
+            className="relative z-30 mx-auto mt-8 w-full max-w-xl lg:absolute lg:left-0 lg:top-[30%] lg:mt-0 lg:w-[min(31rem,38%)] lg:-translate-y-1/2"
           >
             <p
               ref={(node) => { if (node) heroDescriptionItemsRef.current[0] = node; }}
               className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#52525B] dark:text-[#A1A1AA]"
             >
-              Profil
+              PROFIL
             </p>
             <p
               ref={(node) => { if (node) heroDescriptionItemsRef.current[1] = node; }}
-              className="text-2xl font-semibold leading-tight text-[#09090B] dark:text-[#FAFAFA] xl:text-3xl"
+              className="border-l-2 border-[#D4D4D8] pl-4 font-display text-2xl leading-tight tracking-tight text-[#09090B] dark:border-[#52525B] dark:text-[#FAFAFA] xl:text-3xl"
             >
               Étudiant en Licence 3 de génie informatique, option génie logiciel.
             </p>
@@ -182,10 +182,6 @@ export const Home: React.FC = () => {
         </div>
 
         <div className="grid gap-6 border-t border-[#E4E4E7] py-6 dark:border-[#27272A] lg:grid-cols-[minmax(0,1.35fr)_auto_minmax(0,1fr)] lg:items-end lg:gap-10">
-          <p className="max-w-xl text-sm leading-6 text-[#52525B] dark:text-[#A1A1AA]">
-            Étudiant en Licence 3 de génie informatique, option génie logiciel, je conçois, développe et déploie des applications web full-stack, de la modélisation UML à la mise en production avec Docker, CI/CD et VPS.
-          </p>
-
           <nav aria-label="Actions principales" className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link to="/projects" className="text-link">
               Voir mes projets <ArrowUpRight size={16} />
