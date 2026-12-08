@@ -3,7 +3,11 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Html, useGLTF, useProgress } from '@react-three/drei';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Box3, Object3D, Vector3 } from 'three';
+
+gsap.registerPlugin(ScrollTrigger);
 
 type Theme = 'light' | 'dark';
 type CameraState = { x: number; y: number; z: number; lookX: number; lookY: number; lookZ: number };
@@ -91,6 +95,47 @@ export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
     };
   }, []);
 
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const stage = canvasStageRef.current;
+    const blockOne = blockOneRef.current;
+    const blockTwo = blockTwoRef.current;
+    const blockThree = blockThreeRef.current;
+    if (!section || !stage || !blockOne || !blockTwo || !blockThree) return;
+
+    const context = gsap.context(() => {
+      const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!isDesktop || reduceMotion) return;
+
+      gsap.set(stage, { autoAlpha: 0 });
+      gsap.set([blockOne, blockTwo, blockThree], { autoAlpha: 0, y: 28 });
+      gsap.set(cameraState.current, INITIAL_CAMERA);
+
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 1.5,
+          invalidateOnRefresh: true,
+        },
+      });
+      timeline
+        .to(stage, { autoAlpha: 1, duration: 0.08 }, 0)
+        .to(blockOne, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.06)
+        .to(cameraState.current, { x: 5.1, y: 2.25, z: 6.4, lookX: 2.75, lookY: 0.82, lookZ: 0, duration: 0.28 }, 0.08)
+        .to(blockOne, { autoAlpha: 0, y: -20, duration: 0.08 }, 0.24)
+        .to(blockTwo, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.34)
+        .to(cameraState.current, { x: 3.0, y: 1.35, z: 2.85, lookX: 2.11, lookY: 0.94, lookZ: -0.53, duration: 0.38 }, 0.34)
+        .to(blockTwo, { autoAlpha: 0, y: -20, duration: 0.08 }, 0.64)
+        .to(blockThree, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.72)
+        .to(cameraState.current, { x: 1.95, y: 0.92, z: 1.05, lookX: 2.11, lookY: 0.94, lookZ: -0.53, duration: 0.26 }, 0.72)
+        .to(stage, { autoAlpha: 0, duration: 0.12 }, 0.9);
+    }, section);
+    return () => context.revert();
+  }, [isDesktop, shouldAnimate]);
 
   return (
     <section ref={sectionRef} id="about" aria-labelledby="about-heading" className="relative z-10 border-t border-[#E4E4E7] dark:border-[#27272A] lg:min-h-[300vh]">
