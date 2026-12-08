@@ -27,6 +27,7 @@ const architecturePillars = [
 
 export const Home: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
+  const heroPinRef = useRef<HTMLDivElement>(null);
   const heroSceneRef = useRef<HTMLDivElement>(null);
   const heroTitleRef = useRef<HTMLHeadingElement>(null);
   const heroPortraitRef = useRef<HTMLImageElement>(null);
@@ -73,13 +74,14 @@ export const Home: React.FC = () => {
   }, [loadProjects, loadSkills]);
 
   useLayoutEffect(() => {
+    const pin = heroPinRef.current;
     const scene = heroSceneRef.current;
     const title = heroTitleRef.current;
     const portrait = heroPortraitRef.current;
     const description = heroDescriptionRef.current;
     const descriptionItems = heroDescriptionItemsRef.current;
 
-    if (!scene || !title || !portrait || !description || descriptionItems.length === 0) return;
+    if (!pin || !scene || !title || !portrait || !description || descriptionItems.length === 0) return;
 
     const context = gsap.context(() => {
       const media = gsap.matchMedia();
@@ -90,11 +92,11 @@ export const Home: React.FC = () => {
 
         const timeline = gsap.timeline({
           scrollTrigger: {
-            trigger: scene,
+            trigger: pin,
             start: 'top top+=64',
             end: '+=900',
             scrub: 0.8,
-            pin: true,
+            pin,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
@@ -121,8 +123,8 @@ export const Home: React.FC = () => {
 
   return (
     <div className="bg-[#FAFAFA] text-[#09090B] dark:bg-[#09090B] dark:text-[#FAFAFA]">
-      <section className="mx-auto max-w-[1600px] px-4 pt-8 sm:px-6 lg:px-8">
-        <div ref={heroSceneRef} className="relative min-h-[570px] overflow-hidden border-b border-[#E4E4E7] sm:min-h-[628px] dark:border-[#27272A] lg:min-h-[703px]">
+      <section ref={heroPinRef} className="mx-auto max-w-[1600px] px-4 pt-8 sm:px-6 lg:px-8">
+        <div ref={heroSceneRef} className="relative min-h-[570px] overflow-visible border-b border-[#E4E4E7] dark:border-[#27272A] lg:min-h-[703px] lg:overflow-hidden">
           <div className="relative z-10 flex justify-center pt-24 sm:pt-16">
             <h1
               ref={heroTitleRef}
