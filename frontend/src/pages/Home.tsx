@@ -33,6 +33,7 @@ export const Home: React.FC = () => {
   const heroPortraitRef = useRef<HTMLDivElement>(null);
   const heroDescriptionRef = useRef<HTMLDivElement>(null);
   const heroDescriptionItemsRef = useRef<HTMLParagraphElement[]>([]);
+  const heroActionsRef = useRef<HTMLDivElement>(null);
   const [projects, setProjects] = useState<Project[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
   const [projectsLoading, setProjectsLoading] = useState(true);
@@ -80,8 +81,9 @@ export const Home: React.FC = () => {
     const portrait = heroPortraitRef.current;
     const description = heroDescriptionRef.current;
     const descriptionItems = heroDescriptionItemsRef.current;
+    const actions = heroActionsRef.current;
 
-    if (!pin || !scene || !title || !portrait || !description || descriptionItems.length === 0) return;
+    if (!pin || !scene || !title || !portrait || !description || !actions || descriptionItems.length === 0) return;
 
     const context = gsap.context(() => {
       const media = gsap.matchMedia();
@@ -89,6 +91,7 @@ export const Home: React.FC = () => {
       media.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
         gsap.set(description, { autoAlpha: 0, y: 28 });
         gsap.set(descriptionItems, { autoAlpha: 0, y: 18 });
+        gsap.set(actions, { autoAlpha: 0, y: 18 });
 
         const timeline = gsap.timeline({
           scrollTrigger: {
@@ -106,7 +109,8 @@ export const Home: React.FC = () => {
           .to(title, { autoAlpha: 0.2, y: -42, duration: 1 }, 0)
           .to(portrait, { scale: 0.7, xPercent: 21, y: -86, duration: 1 }, 0)
           .to(description, { autoAlpha: 1, y: 0, duration: 0.45 }, 0.32)
-          .to(descriptionItems, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.12 }, 0.46);
+          .to(descriptionItems, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.12 }, 0.46)
+          .to(actions, { autoAlpha: 1, y: 0, duration: 0.42 }, 0.62);
 
         return () => {
           timeline.scrollTrigger?.kill();
@@ -169,6 +173,17 @@ export const Home: React.FC = () => {
             >
               Je conçois, développe et déploie des applications web full-stack, de la modélisation UML à la mise en production avec Docker, CI/CD et VPS.
             </p>
+
+            <div ref={heroActionsRef} className="mt-8">
+              <nav aria-label="Actions principales" className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Link to="/projects" className="text-link">
+                  Voir mes projets <ArrowUpRight size={16} />
+                </Link>
+                <Link to="/contact" className="text-link text-[#52525B] dark:text-[#A1A1AA]">
+                  Me contacter <ArrowUpRight size={16} />
+                </Link>
+              </nav>
+            </div>
           </div>
 
           <button
