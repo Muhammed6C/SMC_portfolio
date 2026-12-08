@@ -153,6 +153,10 @@ export const Home: React.FC = () => {
               onLoad={() => ScrollTrigger.refresh()}
               className="block h-auto w-full object-contain object-bottom grayscale"
             />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-[#FAFAFA] via-[#FAFAFA]/60 to-transparent backdrop-blur-[2px] dark:from-[#09090B] dark:via-[#09090B]/60 sm:h-24"
+            />
           </div>
 
           <div
