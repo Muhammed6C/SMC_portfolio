@@ -30,7 +30,7 @@ export const Home: React.FC = () => {
   const heroPinRef = useRef<HTMLDivElement>(null);
   const heroSceneRef = useRef<HTMLDivElement>(null);
   const heroTitleRef = useRef<HTMLHeadingElement>(null);
-  const heroPortraitRef = useRef<HTMLImageElement>(null);
+  const heroPortraitRef = useRef<HTMLDivElement>(null);
   const heroDescriptionRef = useRef<HTMLDivElement>(null);
   const heroDescriptionItemsRef = useRef<HTMLParagraphElement[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
@@ -104,7 +104,7 @@ export const Home: React.FC = () => {
 
         timeline
           .to(title, { autoAlpha: 0.2, y: -42, duration: 1 }, 0)
-          .to(portrait, { scale: 0.7, xPercent: -4, y: 18, duration: 1 }, 0)
+          .to(portrait, { scale: 0.7, xPercent: 21, y: -86, duration: 1 }, 0)
           .to(description, { autoAlpha: 1, y: 0, duration: 0.45 }, 0.32)
           .to(descriptionItems, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.12 }, 0.46);
 
@@ -135,13 +135,17 @@ export const Home: React.FC = () => {
             </h1>
           </div>
 
-          <img
+          <div
             ref={heroPortraitRef}
-            src="/images/hero-portrait.png"
-            alt="Portrait de Muhammed 6C"
-            onLoad={() => ScrollTrigger.refresh()}
-            className="pointer-events-none absolute bottom-0 left-1/2 z-20 h-auto w-full max-w-[580px] -translate-x-1/2 object-contain object-bottom grayscale lg:max-w-[610px]"
-          />
+            className="pointer-events-none relative z-20 mx-auto mt-4 w-full max-w-[580px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:max-w-[610px] lg:-translate-x-1/2"
+          >
+            <img
+              src="/images/hero-portrait.png"
+              alt="Portrait de Muhammed 6C"
+              onLoad={() => ScrollTrigger.refresh()}
+              className="block h-auto w-full object-contain object-bottom grayscale"
+            />
+          </div>
 
           <div
             ref={heroDescriptionRef}
