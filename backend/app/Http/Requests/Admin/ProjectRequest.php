@@ -17,18 +17,18 @@ class ProjectRequest extends FormRequest
         $projectId = $this->route('project')?->id ?? $this->route('project');
 
         return [
-            'title' => ['required', 'string', 'max:255'],
-            'slug' => ['nullable', 'string', 'max:255', Rule::unique('projects', 'slug')->ignore($projectId)],
-            'summary' => ['required', 'string', 'max:500'],
+            'titre' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:255', Rule::unique('projets', 'slug')->ignore($projectId)],
+            'resume' => ['required', 'string', 'max:500'],
             'description' => ['nullable', 'string'],
-            'thumbnail' => ['nullable', 'image', 'mimes:jpeg,png,webp,svg', 'max:5120'], // Max 5MB
-            'demo_url' => ['nullable', 'url', 'max:255'],
-            'github_url' => ['nullable', 'url', 'max:255'],
+            'miniature' => ['nullable', 'image', 'mimes:jpeg,png,webp,svg', 'max:5120'],
+            'url_demo' => ['nullable', 'url', 'max:255'],
+            'url_github' => ['nullable', 'url', 'max:255'],
             'technologies' => ['nullable', 'array'],
             'technologies.*' => ['string'],
-            'featured' => ['boolean'],
-            'display_order' => ['integer'],
-            'is_published' => ['boolean'],
+            'mis_en_avant' => ['boolean'],
+            'ordre_affichage' => ['integer'],
+            'est_publie' => ['boolean'],
         ];
     }
 }

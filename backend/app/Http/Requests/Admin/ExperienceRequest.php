@@ -14,19 +14,19 @@ class ExperienceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'role_title' => ['required', 'string', 'max:255'],
-            'company' => ['required', 'string', 'max:255'],
-            'location' => ['nullable', 'string', 'max:255'],
-            'employment_type' => ['nullable', 'string', 'max:50'],
-            'start_date' => ['required', 'date'],
-            'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
-            'is_current' => ['boolean'],
+            'titre_poste' => ['required', 'string', 'max:255'],
+            'entreprise' => ['required', 'string', 'max:255'],
+            'lieu' => ['nullable', 'string', 'max:255'],
+            'type_contrat' => ['nullable', 'string', 'max:50'],
+            'date_debut' => ['required', 'date'],
+            'date_fin' => ['nullable', 'date', 'after_or_equal:date_debut'],
+            'en_cours' => ['boolean'],
             'description' => ['nullable', 'string'],
-            'achievements' => ['nullable', 'array'],
-            'achievements.*' => ['string'],
+            'realisations' => ['nullable', 'array'],
+            'realisations.*' => ['string'],
             'technologies' => ['nullable', 'array'],
             'technologies.*' => ['string'],
-            'display_order' => ['nullable', 'integer'],
+            'ordre_affichage' => ['nullable', 'integer'],
         ];
     }
 }
