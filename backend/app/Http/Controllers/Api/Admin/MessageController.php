@@ -12,17 +12,17 @@ class MessageController extends Controller
 {
     public function index(): AnonymousResourceCollection
     {
-        $messages = Message::orderBy('created_at', 'desc')->get();
+        $messages = Message::orderBy(Message::CREATED_AT, 'desc')->get();
 
         return MessageResource::collection($messages);
     }
 
     public function show(Message $message): JsonResponse
     {
-        if (!$message->is_read) {
+        if (!$message->est_lu) {
             $message->update([
-                'is_read' => true,
-                'read_at' => now(),
+                'est_lu' => true,
+                'lu_le' => now(),
             ]);
         }
 
@@ -34,8 +34,8 @@ class MessageController extends Controller
     public function markAsRead(Message $message): JsonResponse
     {
         $message->update([
-            'is_read' => true,
-            'read_at' => now(),
+            'est_lu' => true,
+            'lu_le' => now(),
         ]);
 
         return response()->json([

@@ -18,7 +18,7 @@ class SkillController extends Controller
 
     public function index(): AnonymousResourceCollection
     {
-        $skills = Skill::orderBy('category')->orderBy('display_order')->get();
+        $skills = Skill::orderBy('categorie')->orderBy('ordre_affichage')->get();
 
         return SkillResource::collection($skills);
     }
@@ -27,10 +27,10 @@ class SkillController extends Controller
     {
         $data = $request->validated();
 
-        if ($request->hasFile('icon')) {
-            $upload = $this->mediaStorage->upload($request->file('icon'), 'skills');
-            $data['icon_path'] = $upload['path'];
-            $data['icon_url'] = $upload['url'];
+        if ($request->hasFile('icone')) {
+            $upload = $this->mediaStorage->upload($request->file('icone'), 'skills');
+            $data['chemin_icone'] = $upload['path'];
+            $data['url_icone'] = $upload['url'];
         }
 
         $skill = Skill::create($data);
@@ -52,13 +52,13 @@ class SkillController extends Controller
     {
         $data = $request->validated();
 
-        if ($request->hasFile('icon')) {
-            if ($skill->icon_path) {
-                $this->mediaStorage->delete($skill->icon_path);
+        if ($request->hasFile('icone')) {
+            if ($skill->chemin_icone) {
+                $this->mediaStorage->delete($skill->chemin_icone);
             }
-            $upload = $this->mediaStorage->upload($request->file('icon'), 'skills');
-            $data['icon_path'] = $upload['path'];
-            $data['icon_url'] = $upload['url'];
+            $upload = $this->mediaStorage->upload($request->file('icone'), 'skills');
+            $data['chemin_icone'] = $upload['path'];
+            $data['url_icone'] = $upload['url'];
         }
 
         $skill->update($data);
@@ -71,8 +71,8 @@ class SkillController extends Controller
 
     public function destroy(Skill $skill): JsonResponse
     {
-        if ($skill->icon_path) {
-            $this->mediaStorage->delete($skill->icon_path);
+        if ($skill->chemin_icone) {
+            $this->mediaStorage->delete($skill->chemin_icone);
         }
 
         $skill->delete();

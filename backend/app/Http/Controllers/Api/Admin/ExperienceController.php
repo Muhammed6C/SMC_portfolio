@@ -13,7 +13,7 @@ class ExperienceController extends Controller
 {
     public function index(): AnonymousResourceCollection
     {
-        $experiences = Experience::orderBy('display_order')->orderBy('start_date', 'desc')->get();
+        $experiences = Experience::chronological()->get();
 
         return ExperienceResource::collection($experiences);
     }
