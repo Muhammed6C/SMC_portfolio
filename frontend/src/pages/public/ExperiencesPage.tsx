@@ -47,18 +47,18 @@ export const ExperiencesPage: React.FC = () => {
               <div className="surface p-6 rounded-xl space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h2 className="page-title text-lg font-bold">{exp.role_title}</h2>
-                    <p className="text-indigo-600 dark:text-indigo-400 font-medium text-sm">{exp.company}</p>
+                    <h2 className="page-title text-lg font-bold">{exp.titre_poste}</h2>
+                    <p className="text-indigo-600 dark:text-indigo-400 font-medium text-sm">{exp.entreprise}</p>
                   </div>
                   <div className="page-muted flex items-center gap-4 text-xs">
                     <span className="flex items-center gap-1">
                       <Calendar size={14} />
-                      {exp.start_date} - {exp.is_current ? 'Présent' : exp.end_date}
+                      {exp.date_debut} - {exp.en_cours ? 'Présent' : exp.date_fin}
                     </span>
-                    {exp.location && (
+                    {exp.lieu && (
                       <span className="flex items-center gap-1">
                         <MapPin size={14} />
-                        {exp.location}
+                        {exp.lieu}
                       </span>
                     )}
                   </div>
@@ -68,9 +68,9 @@ export const ExperiencesPage: React.FC = () => {
                   <p className="page-muted text-sm leading-relaxed">{exp.description}</p>
                 )}
 
-                {exp.achievements && exp.achievements.length > 0 && (
+                {exp.realisations && exp.realisations.length > 0 && (
                   <ul className="space-y-1.5 pt-2">
-                    {exp.achievements.map((item, idx) => (
+                    {exp.realisations.map((item, idx) => (
                       <li key={idx} className="page-muted flex items-start gap-2 text-xs">
                         <CheckCircle2 size={14} className="text-indigo-600 dark:text-indigo-400 mt-0.5 shrink-0" />
                         <span>{item}</span>

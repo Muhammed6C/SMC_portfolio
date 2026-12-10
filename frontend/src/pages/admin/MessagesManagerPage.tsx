@@ -25,11 +25,11 @@ export const MessagesManagerPage: React.FC = () => {
 
   const handleSelect = async (msg: Message) => {
     setActiveMessage(msg);
-    if (!msg.is_read) {
+    if (!msg.est_lu) {
       try {
         await adminApi.markMessageRead(msg.id);
         setMessages((prev) =>
-          prev.map((m) => (m.id === msg.id ? { ...m, is_read: true } : m))
+          prev.map((m) => (m.id === msg.id ? { ...m, est_lu: true } : m))
         );
       } catch (err) {
         console.error(err);
@@ -74,15 +74,15 @@ export const MessagesManagerPage: React.FC = () => {
                 }`}
               >
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className={`font-semibold ${msg.is_read ? 'text-slate-400' : 'text-white'}`}>
-                    {msg.sender_name}
+                  <span className={`font-semibold ${msg.est_lu ? 'text-slate-400' : 'text-white'}`}>
+                    {msg.nom_expediteur}
                   </span>
-                  {!msg.is_read && (
+                  {!msg.est_lu && (
                     <span className="w-2 h-2 rounded-full bg-indigo-500 shrink-0" />
                   )}
                 </div>
-                <p className="text-xs text-slate-300 font-medium truncate">{msg.subject || 'Sans sujet'}</p>
-                <p className="text-[11px] text-slate-500 line-clamp-1 mt-1">{msg.content}</p>
+                <p className="text-xs text-slate-300 font-medium truncate">{msg.sujet || 'Sans sujet'}</p>
+                <p className="text-[11px] text-slate-500 line-clamp-1 mt-1">{msg.contenu}</p>
               </div>
             ))
           )}
@@ -94,9 +94,9 @@ export const MessagesManagerPage: React.FC = () => {
             <div className="space-y-4">
               <div className="flex items-start justify-between border-b border-slate-800 pb-4">
                 <div>
-                  <h2 className="text-lg font-bold text-white">{activeMessage.subject || 'Sans sujet'}</h2>
+                  <h2 className="text-lg font-bold text-white">{activeMessage.sujet || 'Sans sujet'}</h2>
                   <p className="text-xs text-slate-400 mt-1">
-                    De : <span className="text-slate-200 font-medium">{activeMessage.sender_name}</span> ({activeMessage.sender_email})
+                    De : <span className="text-slate-200 font-medium">{activeMessage.nom_expediteur}</span> ({activeMessage.email_expediteur})
                   </p>
                 </div>
                 <button
@@ -109,12 +109,12 @@ export const MessagesManagerPage: React.FC = () => {
               </div>
 
               <div className="text-sm text-slate-200 whitespace-pre-wrap leading-relaxed py-2">
-                {activeMessage.content}
+                {activeMessage.contenu}
               </div>
 
               <div className="pt-4 border-t border-slate-800 flex justify-end">
                 <a
-                  href={`mailto:${activeMessage.sender_email}?subject=Re: ${encodeURIComponent(activeMessage.subject || '')}`}
+                  href={`mailto:${activeMessage.email_expediteur}?subject=Re: ${encodeURIComponent(activeMessage.sujet || '')}`}
                   className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-medium inline-flex items-center gap-2"
                 >
                   <Mail size={14} /> Répondre par Email

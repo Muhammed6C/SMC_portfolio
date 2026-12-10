@@ -48,7 +48,7 @@ export const Home: React.FC = () => {
     setProjectsError(false);
     try {
       const data = await publicApi.getProjects();
-      const featured = data.filter((project) => project.featured);
+      const featured = data.filter((project) => project.mis_en_avant);
       setProjects(featured.length > 0 ? featured.slice(0, 3) : data.slice(0, 3));
     } catch (error) {
       console.error('Erreur chargement des projets', error);
@@ -128,7 +128,7 @@ export const Home: React.FC = () => {
     return () => context.revert();
   }, []);
 
-  const skillCategories = Array.from(new Set(skills.map((skill) => skill.category)));
+  const skillCategories = Array.from(new Set(skills.map((skill) => skill.categorie)));
 
   return (
     <div className="bg-[#FAFAFA] text-[#09090B] dark:bg-[#09090B] dark:text-[#FAFAFA]">
@@ -346,28 +346,28 @@ export const Home: React.FC = () => {
                       </h3>
                       <div className="space-y-4">
                         {skills
-                          .filter((skill) => skill.category === category)
+                          .filter((skill) => skill.categorie === category)
                           .map((skill) => (
                             <div key={skill.id}>
                               <div className="mb-2 flex items-end justify-between gap-4">
                                 <div className="flex min-w-0 items-center gap-2">
-                                  {skill.icon_url && (
+                                  {skill.url_icone && (
                                     <img
-                                      src={skill.icon_url}
+                                      src={skill.url_icone}
                                       alt=""
                                       className="h-4 w-4 object-contain"
                                     />
                                   )}
-                                  <span className="text-sm font-medium">{skill.name}</span>
+                                  <span className="text-sm font-medium">{skill.nom}</span>
                                 </div>
                                 <span className="font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                                  {skill.proficiency}%
+                                  {skill.niveau_maitrise}%
                                 </span>
                               </div>
                               <div className="h-0.5 w-full bg-[#E4E4E7] dark:bg-[#27272A]">
                                 <div
                                   className="h-full bg-[#09090B] dark:bg-[#FAFAFA]"
-                                  style={{ width: `${skill.proficiency}%` }}
+                                  style={{ width: `${skill.niveau_maitrise}%` }}
                                 />
                               </div>
                             </div>
@@ -395,10 +395,10 @@ const ProjectCard: React.FC<{ project: Project; featured?: boolean }> = ({
     }`}
   >
     <div className={`overflow-hidden ${featured ? 'aspect-[16/9]' : 'aspect-[16/9]'}`}>
-      {project.thumbnail_url ? (
+      {project.url_miniature ? (
         <img
-          src={project.thumbnail_url}
-          alt={project.title}
+          src={project.url_miniature}
+          alt={project.titre}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           loading="lazy"
         />
@@ -409,9 +409,9 @@ const ProjectCard: React.FC<{ project: Project; featured?: boolean }> = ({
       )}
     </div>
     <div className="p-5 sm:p-6">
-      <h3 className="text-xl font-bold tracking-tight">{project.title}</h3>
+      <h3 className="text-xl font-bold tracking-tight">{project.titre}</h3>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-[#52525B] dark:text-[#A1A1AA]">
-        {project.summary}
+        {project.resume}
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
         {project.technologies.map((technology) => (
@@ -424,9 +424,9 @@ const ProjectCard: React.FC<{ project: Project; featured?: boolean }> = ({
         ))}
       </div>
       <div className="mt-5 flex items-center gap-5">
-        {project.demo_url && (
+        {project.url_demo && (
           <a
-            href={project.demo_url}
+            href={project.url_demo}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-medium"
@@ -434,9 +434,9 @@ const ProjectCard: React.FC<{ project: Project; featured?: boolean }> = ({
             Démo live <ArrowUpRight size={15} />
           </a>
         )}
-        {project.github_url && (
+        {project.url_github && (
           <a
-            href={project.github_url}
+            href={project.url_github}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-medium"

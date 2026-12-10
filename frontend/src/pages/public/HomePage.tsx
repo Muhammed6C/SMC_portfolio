@@ -12,7 +12,7 @@ export const HomePage: React.FC = () => {
     const fetchData = async () => {
       try {
         const projRes = await publicApi.getProjects();
-        setFeaturedProjects(projRes.filter(p => p.featured).slice(0, 3));
+        setFeaturedProjects(projRes.filter(p => p.mis_en_avant).slice(0, 3));
       } catch (err) {
         console.error('Erreur de chargement des données d\'accueil', err);
       } finally {
@@ -116,8 +116,8 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {featuredProjects.map((project) => (
               <div key={project.id} className="group rounded-xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all overflow-hidden flex flex-col">
-                {project.thumbnail_url ? (
-                  <img src={project.thumbnail_url} alt={project.title} className="h-44 w-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                {project.url_miniature ? (
+                  <img src={project.url_miniature} alt={project.titre} className="h-44 w-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 ) : (
                   <div className="h-44 w-full bg-slate-800 flex items-center justify-center text-slate-600">
                     <Code size={32} />
@@ -126,9 +126,9 @@ export const HomePage: React.FC = () => {
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
                     <h3 className="font-semibold text-lg text-white group-hover:text-indigo-400 transition-colors">
-                      {project.title}
+                      {project.titre}
                     </h3>
-                    <p className="text-sm text-slate-400 line-clamp-2">{project.summary}</p>
+                    <p className="text-sm text-slate-400 line-clamp-2">{project.resume}</p>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {project.technologies.slice(0, 3).map((tech, idx) => (
