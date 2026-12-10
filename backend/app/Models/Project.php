@@ -9,28 +9,33 @@ class Project extends Model
 {
     use HasFactory;
 
+    protected $table = 'projets';
+
+    public const CREATED_AT = 'cree_le';
+    public const UPDATED_AT = 'mis_a_jour_le';
+
     protected $fillable = [
-        'title',
+        'titre',
         'slug',
-        'summary',
+        'resume',
         'description',
-        'thumbnail_path',
-        'thumbnail_url',
-        'demo_url',
-        'github_url',
+        'chemin_miniature',
+        'url_miniature',
+        'url_demo',
+        'url_github',
         'technologies',
-        'featured',
-        'display_order',
-        'is_published',
+        'mis_en_avant',
+        'ordre_affichage',
+        'est_publie',
     ];
 
     protected function casts(): array
     {
         return [
             'technologies' => 'array',
-            'featured' => 'boolean',
-            'is_published' => 'boolean',
-            'display_order' => 'integer',
+            'mis_en_avant' => 'boolean',
+            'est_publie' => 'boolean',
+            'ordre_affichage' => 'integer',
         ];
     }
 
@@ -39,7 +44,7 @@ class Project extends Model
      */
     public function scopePublished($query)
     {
-        return $query->where('is_published', true)->orderBy('display_order')->orderBy('created_at', 'desc');
+        return $query->where('est_publie', true)->orderBy('ordre_affichage')->orderBy(self::CREATED_AT, 'desc');
     }
 
     /**
@@ -47,6 +52,6 @@ class Project extends Model
      */
     public function scopeFeatured($query)
     {
-        return $query->where('featured', true)->where('is_published', true);
+        return $query->where('mis_en_avant', true)->where('est_publie', true);
     }
 }
