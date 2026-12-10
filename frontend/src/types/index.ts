@@ -1,6 +1,6 @@
 export interface User {
   id: number;
-  name: string;
+  nom: string;
   email: string;
 }
 
@@ -12,62 +12,62 @@ export interface AuthResponse {
 
 export interface Project {
   id: number;
-  title: string;
+  titre: string;
   slug: string;
-  summary: string;
+  resume: string;
   description?: string;
-  thumbnail_url?: string;
-  demo_url?: string;
-  github_url?: string;
+  url_miniature?: string;
+  url_demo?: string;
+  url_github?: string;
   technologies: string[];
-  featured: boolean;
-  display_order: number;
-  is_published: boolean;
-  created_at?: string;
-  updated_at?: string;
+  mis_en_avant: boolean;
+  ordre_affichage: number;
+  est_publie: boolean;
+  cree_le?: string;
+  mis_a_jour_le?: string;
 }
 
 export interface Skill {
   id: number;
-  name: string;
-  category: 'Frontend' | 'Backend' | 'DevOps' | 'Database' | 'Architecture' | string;
-  proficiency: number; // 0-100%
-  icon_url?: string;
-  display_order: number;
-  is_visible: boolean;
+  nom: string;
+  categorie: 'Frontend' | 'Backend' | 'DevOps' | 'Database' | 'Architecture' | string;
+  niveau_maitrise: number; // 0-100%
+  url_icone?: string;
+  ordre_affichage: number;
+  est_visible: boolean;
 }
 
 export interface Experience {
   id: number;
-  role_title: string;
-  company: string;
-  location?: string;
-  employment_type: string;
-  start_date: string;
-  end_date?: string | null;
-  is_current: boolean;
+  titre_poste: string;
+  entreprise: string;
+  lieu?: string;
+  type_contrat: string;
+  date_debut: string;
+  date_fin?: string | null;
+  en_cours: boolean;
   description?: string;
-  achievements?: string[];
+  realisations?: string[];
   technologies?: string[];
-  display_order: number;
+  ordre_affichage: number;
 }
 
 export interface ContactMessagePayload {
-  sender_name: string;
-  sender_email: string;
-  subject?: string;
-  content: string;
+  nom_expediteur: string;
+  email_expediteur: string;
+  sujet?: string;
+  contenu: string;
 }
 
 export interface Message {
   id: number;
-  sender_name: string;
-  sender_email: string;
-  subject?: string;
-  content: string;
-  is_read: boolean;
-  read_at?: string | null;
-  created_at: string;
+  nom_expediteur: string;
+  email_expediteur: string;
+  sujet?: string;
+  contenu: string;
+  est_lu: boolean;
+  lu_le?: string | null;
+  cree_le: string;
 }
 
 export interface ApiResponse<T> {

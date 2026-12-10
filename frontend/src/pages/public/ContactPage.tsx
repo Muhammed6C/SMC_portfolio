@@ -5,10 +5,10 @@ import { ContactMessagePayload } from '../../types';
 
 export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState<ContactMessagePayload>({
-    sender_name: '',
-    sender_email: '',
-    subject: '',
-    content: '',
+    nom_expediteur: '',
+    email_expediteur: '',
+    sujet: '',
+    contenu: '',
   });
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -29,7 +29,7 @@ export const ContactPage: React.FC = () => {
     try {
       await publicApi.sendContactMessage(formData);
       setStatus('success');
-      setFormData({ sender_name: '', sender_email: '', subject: '', content: '' });
+      setFormData({ nom_expediteur: '', email_expediteur: '', sujet: '', contenu: '' });
     } catch (err: any) {
       setStatus('error');
       setErrorMessage(
@@ -78,9 +78,9 @@ export const ContactPage: React.FC = () => {
                 </label>
                 <input
                   type="text"
-                  name="sender_name"
+                  name="nom_expediteur"
                   required
-                  value={formData.sender_name}
+                  value={formData.nom_expediteur}
                   onChange={handleChange}
                   placeholder="ex: Jean Dupont"
                   className="w-full px-4 py-2.5 rounded-lg border border-[#D4D4D8] bg-white text-[#09090B] placeholder-[#A1A1AA] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm outline-none transition-colors dark:border-[#3F3F46] dark:bg-[#09090B] dark:text-white dark:placeholder-[#71717A]"
@@ -93,9 +93,9 @@ export const ContactPage: React.FC = () => {
                 </label>
                 <input
                   type="email"
-                  name="sender_email"
+                  name="email_expediteur"
                   required
-                  value={formData.sender_email}
+                  value={formData.email_expediteur}
                   onChange={handleChange}
                   placeholder="jean.dupont@example.com"
                   className="w-full px-4 py-2.5 rounded-lg border border-[#D4D4D8] bg-white text-[#09090B] placeholder-[#A1A1AA] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm outline-none transition-colors dark:border-[#3F3F46] dark:bg-[#09090B] dark:text-white dark:placeholder-[#71717A]"
@@ -109,8 +109,8 @@ export const ContactPage: React.FC = () => {
               </label>
               <input
                 type="text"
-                name="subject"
-                value={formData.subject}
+                name="sujet"
+                value={formData.sujet}
                 onChange={handleChange}
                 placeholder="ex: Proposition d'opportunité Full-Stack / Mission"
                 className="w-full px-4 py-2.5 rounded-lg border border-[#D4D4D8] bg-white text-[#09090B] placeholder-[#A1A1AA] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm outline-none transition-colors dark:border-[#3F3F46] dark:bg-[#09090B] dark:text-white dark:placeholder-[#71717A]"
@@ -122,10 +122,10 @@ export const ContactPage: React.FC = () => {
                 Message *
               </label>
               <textarea
-                name="content"
+                name="contenu"
                 required
                 rows={5}
-                value={formData.content}
+                value={formData.contenu}
                 onChange={handleChange}
                 placeholder="Détaillez vos besoins ou votre proposition..."
                 className="w-full px-4 py-2.5 rounded-lg border border-[#D4D4D8] bg-white text-[#09090B] placeholder-[#A1A1AA] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm outline-none transition-colors resize-none dark:border-[#3F3F46] dark:bg-[#09090B] dark:text-white dark:placeholder-[#71717A]"
