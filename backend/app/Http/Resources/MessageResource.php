@@ -11,13 +11,13 @@ class MessageResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'sender_name' => $this->sender_name,
-            'sender_email' => $this->sender_email,
-            'subject' => $this->subject,
-            'content' => $this->content,
-            'is_read' => (bool) $this->is_read,
-            'read_at' => $this->read_at?->toIso8601String(),
-            'created_at' => $this->created_at?->toIso8601String(),
+            'nom_expediteur' => $this->nom_expediteur,
+            'email_expediteur' => $this->email_expediteur,
+            'sujet' => $this->sujet,
+            'contenu' => $this->contenu,
+            'est_lu' => (bool) $this->est_lu,
+            'lu_le' => $this->lu_le?->toIso8601String(),
+            'cree_le' => $this->cree_le?->toIso8601String(),
         ];
     }
 }

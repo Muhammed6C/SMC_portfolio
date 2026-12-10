@@ -11,17 +11,17 @@ class ExperienceResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'role_title' => $this->role_title,
-            'company' => $this->company,
-            'location' => $this->location,
-            'employment_type' => $this->employment_type,
-            'start_date' => $this->start_date?->format('Y-m-d'),
-            'end_date' => $this->end_date?->format('Y-m-d'),
-            'is_current' => (bool) $this->is_current,
+            'titre_poste' => $this->titre_poste,
+            'entreprise' => $this->entreprise,
+            'lieu' => $this->lieu,
+            'type_contrat' => $this->type_contrat,
+            'date_debut' => $this->date_debut?->format('Y-m-d'),
+            'date_fin' => $this->date_fin?->format('Y-m-d'),
+            'en_cours' => (bool) $this->en_cours,
             'description' => $this->description,
-            'achievements' => $this->achievements ?? [],
+            'realisations' => $this->realisations ?? [],
             'technologies' => $this->technologies ?? [],
-            'display_order' => (int) $this->display_order,
+            'ordre_affichage' => (int) $this->ordre_affichage,
         ];
     }
 }
