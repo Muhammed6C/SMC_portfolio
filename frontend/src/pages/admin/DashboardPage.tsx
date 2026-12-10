@@ -26,7 +26,7 @@ export const DashboardPage: React.FC = () => {
           projectsCount: projects.length,
           skillsCount: skills.length,
           experiencesCount: experiences.length,
-          unreadMessagesCount: messages.filter((m) => !m.is_read).length,
+          unreadMessagesCount: messages.filter((m) => !m.est_lu).length,
         });
       } catch (err) {
         console.error('Erreur chargement dashboard', err);

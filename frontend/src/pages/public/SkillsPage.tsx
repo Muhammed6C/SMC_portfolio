@@ -21,7 +21,7 @@ export const SkillsPage: React.FC = () => {
     fetchSkills();
   }, []);
 
-  const categories = Array.from(new Set(skills.map((s) => s.category)));
+  const categories = Array.from(new Set(skills.map((s) => s.categorie)));
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12 space-y-12">
@@ -50,17 +50,17 @@ export const SkillsPage: React.FC = () => {
               </h2>
               <div className="space-y-4">
                 {skills
-                  .filter((s) => s.category === category)
+                  .filter((s) => s.categorie === category)
                   .map((skill) => (
                     <div key={skill.id} className="space-y-1.5">
                       <div className="flex justify-between text-sm">
-                        <span className="page-title font-medium">{skill.name}</span>
-                        <span className="page-muted font-mono">{skill.proficiency}%</span>
+                        <span className="page-title font-medium">{skill.nom}</span>
+                        <span className="page-muted font-mono">{skill.niveau_maitrise}%</span>
                       </div>
                       <div className="w-full h-2 rounded-full bg-[#E4E4E7] dark:bg-[#27272A] overflow-hidden">
                         <div
                           className="h-full bg-[#09090B] dark:bg-[#B7FF45] rounded-full transition-all duration-500"
-                          style={{ width: `${skill.proficiency}%` }}
+                          style={{ width: `${skill.niveau_maitrise}%` }}
                         />
                       </div>
                     </div>

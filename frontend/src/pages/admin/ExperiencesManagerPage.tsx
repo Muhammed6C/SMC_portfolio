@@ -51,11 +51,11 @@ export const ExperiencesManagerPage: React.FC = () => {
             {experiences.map((exp) => (
               <tr key={exp.id} className="hover:bg-slate-800/30">
                 <td className="p-4">
-                  <span className="font-semibold text-white">{exp.role_title}</span>
-                  <p className="text-xs text-indigo-400">{exp.company}</p>
+                  <span className="font-semibold text-white">{exp.titre_poste}</span>
+                  <p className="text-xs text-indigo-400">{exp.entreprise}</p>
                 </td>
                 <td className="p-4 text-xs font-mono text-slate-400">
-                  {exp.start_date} &rarr; {exp.is_current ? 'Présent' : exp.end_date}
+                  {exp.date_debut} &rarr; {exp.en_cours ? 'Présent' : exp.date_fin}
                 </td>
                 <td className="p-4 text-right">
                   <button

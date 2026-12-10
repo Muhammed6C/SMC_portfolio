@@ -87,10 +87,10 @@ export const ProjectsPage: React.FC = () => {
               className="surface rounded-xl transition-all overflow-hidden flex flex-col justify-between hover:-translate-y-1 hover:shadow-xl"
             >
               <div>
-                {project.thumbnail_url ? (
+                {project.url_miniature ? (
                   <img
-                    src={project.thumbnail_url}
-                    alt={project.title}
+                    src={project.url_miniature}
+                    alt={project.titre}
                     className="h-48 w-full object-cover"
                   />
                 ) : (
@@ -99,8 +99,8 @@ export const ProjectsPage: React.FC = () => {
                   </div>
                 )}
                 <div className="p-6 space-y-3">
-                  <h2 className="page-title text-lg font-bold">{project.title}</h2>
-                  <p className="page-muted text-sm line-clamp-3">{project.summary}</p>
+                  <h2 className="page-title text-lg font-bold">{project.titre}</h2>
+                  <p className="page-muted text-sm line-clamp-3">{project.resume}</p>
                   
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {project.technologies?.map((tech, idx) => (
@@ -117,12 +117,12 @@ export const ProjectsPage: React.FC = () => {
 
               <div className="p-6 pt-0 border-t border-[#E4E4E7] dark:border-[#27272A] mt-4 flex items-center justify-between">
                 <span className="page-muted text-xs font-mono">
-                  {project.featured ? '⭐ Mis en avant' : 'Projet'}
+                  {project.mis_en_avant ? '⭐ Mis en avant' : 'Projet'}
                 </span>
                 <div className="flex items-center gap-3">
-                  {project.github_url && (
+                  {project.url_github && (
                     <a
-                      href={project.github_url}
+                      href={project.url_github}
                       target="_blank"
                       rel="noreferrer"
                       className="page-muted hover:text-[#09090B] dark:hover:text-[#FAFAFA] transition-colors"
@@ -131,9 +131,9 @@ export const ProjectsPage: React.FC = () => {
                       <Github size={18} />
                     </a>
                   )}
-                  {project.demo_url && (
+                  {project.url_demo && (
                     <a
-                      href={project.demo_url}
+                      href={project.url_demo}
                       target="_blank"
                       rel="noreferrer"
                       className="text-indigo-400 hover:text-indigo-300 transition-colors"
