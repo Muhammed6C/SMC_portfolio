@@ -14,12 +14,12 @@ class SkillRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:100'],
-            'category' => ['required', 'string', 'max:50'],
-            'proficiency' => ['required', 'integer', 'between:0,100'],
-            'icon' => ['nullable', 'image', 'mimes:svg,png,webp', 'max:2048'],
-            'display_order' => ['nullable', 'integer'],
-            'is_visible' => ['boolean'],
+            'nom' => ['required', 'string', 'max:100'],
+            'categorie' => ['required', 'string', 'max:50'],
+            'niveau_maitrise' => ['required', 'integer', 'between:0,100'],
+            'icone' => ['nullable', 'image', 'mimes:svg,png,webp', 'max:2048'],
+            'ordre_affichage' => ['nullable', 'integer'],
+            'est_visible' => ['boolean'],
         ];
     }
 }

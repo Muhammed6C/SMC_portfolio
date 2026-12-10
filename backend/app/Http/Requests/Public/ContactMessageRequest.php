@@ -14,10 +14,10 @@ class ContactMessageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'sender_name' => ['required', 'string', 'max:150'],
-            'sender_email' => ['required', 'email', 'max:255'],
-            'subject' => ['nullable', 'string', 'max:255'],
-            'content' => ['required', 'string', 'min:10', 'max:5000'],
+            'nom_expediteur' => ['required', 'string', 'max:150'],
+            'email_expediteur' => ['required', 'email', 'max:255'],
+            'sujet' => ['nullable', 'string', 'max:255'],
+            'contenu' => ['required', 'string', 'min:10', 'max:5000'],
         ];
     }
 }
