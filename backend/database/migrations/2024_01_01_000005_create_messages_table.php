@@ -13,16 +13,17 @@ return new class extends Migration
     {
         Schema::create('messages', function (Blueprint $table) {
             $table->id();
-            $table->string('sender_name');
-            $table->string('sender_email');
-            $table->string('subject')->nullable();
-            $table->text('content');
-            $table->string('ip_address', 45)->nullable();
-            $table->boolean('is_read')->default(false);
-            $table->timestamp('read_at')->nullable();
-            $table->timestamps();
+            $table->string('nom_expediteur');
+            $table->string('email_expediteur');
+            $table->string('sujet')->nullable();
+            $table->text('contenu');
+            $table->string('adresse_ip', 45)->nullable();
+            $table->boolean('est_lu')->default(false);
+            $table->timestamp('lu_le')->nullable();
+            $table->timestamp('cree_le')->nullable();
+            $table->timestamp('mis_a_jour_le')->nullable();
 
-            $table->index(['is_read', 'created_at']);
+            $table->index(['est_lu', 'cree_le']);
         });
     }
 
