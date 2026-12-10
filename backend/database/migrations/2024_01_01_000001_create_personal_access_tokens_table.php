@@ -11,15 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('personal_access_tokens', function (Blueprint $table) {
+        Schema::create('jetons_acces_personnels', function (Blueprint $table) {
             $table->id();
-            $table->morphs('tokenable');
-            $table->string('name');
-            $table->string('token', 64)->unique();
-            $table->text('abilities')->nullable();
-            $table->timestamp('last_used_at')->nullable();
-            $table->timestamp('expires_at')->nullable();
-            $table->timestamps();
+            $table->string('type_entite');
+            $table->unsignedBigInteger('id_entite');
+            $table->index(['type_entite', 'id_entite']);
+            $table->string('nom');
+            $table->string('jeton', 64)->unique();
+            $table->text('permissions')->nullable();
+            $table->timestamp('derniere_utilisation_le')->nullable();
+            $table->timestamp('expire_le')->nullable();
+            $table->timestamp('cree_le')->nullable();
+            $table->timestamp('mis_a_jour_le')->nullable();
         });
     }
 
@@ -28,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('personal_access_tokens');
+        Schema::dropIfExists('jetons_acces_personnels');
     }
 };

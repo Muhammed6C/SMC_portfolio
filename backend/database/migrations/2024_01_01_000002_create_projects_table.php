@@ -11,23 +11,24 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('projects', function (Blueprint $table) {
+        Schema::create('projets', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
+            $table->string('titre');
             $table->string('slug')->unique();
-            $table->string('summary');
+            $table->string('resume');
             $table->text('description')->nullable();
-            $table->string('thumbnail_path')->nullable(); // Clé R2
-            $table->string('thumbnail_url')->nullable();  // URL publique R2
-            $table->string('demo_url')->nullable();
-            $table->string('github_url')->nullable();
-            $table->jsonb('technologies')->nullable();    // PostgreSQL JSONB
-            $table->boolean('featured')->default(false);
-            $table->integer('display_order')->default(0);
-            $table->boolean('is_published')->default(true);
-            $table->timestamps();
+            $table->string('chemin_miniature')->nullable();
+            $table->string('url_miniature')->nullable();
+            $table->string('url_demo')->nullable();
+            $table->string('url_github')->nullable();
+            $table->jsonb('technologies')->nullable();
+            $table->boolean('mis_en_avant')->default(false);
+            $table->integer('ordre_affichage')->default(0);
+            $table->boolean('est_publie')->default(true);
+            $table->timestamp('cree_le')->nullable();
+            $table->timestamp('mis_a_jour_le')->nullable();
 
-            $table->index(['is_published', 'display_order']);
+            $table->index(['est_publie', 'ordre_affichage']);
         });
     }
 
@@ -36,6 +37,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('projects');
+        Schema::dropIfExists('projets');
     }
 };

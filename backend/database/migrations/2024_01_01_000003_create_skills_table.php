@@ -11,18 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('skills', function (Blueprint $table) {
+        Schema::create('competences', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('category'); // Frontend, Backend, DevOps, Architecture, Database
-            $table->integer('proficiency')->default(80); // 0-100%
-            $table->string('icon_url')->nullable();
-            $table->string('icon_path')->nullable(); // Clé R2
-            $table->integer('display_order')->default(0);
-            $table->boolean('is_visible')->default(true);
-            $table->timestamps();
+            $table->string('nom');
+            $table->string('categorie');
+            $table->integer('niveau_maitrise')->default(80);
+            $table->string('url_icone')->nullable();
+            $table->string('chemin_icone')->nullable();
+            $table->integer('ordre_affichage')->default(0);
+            $table->boolean('est_visible')->default(true);
+            $table->timestamp('cree_le')->nullable();
+            $table->timestamp('mis_a_jour_le')->nullable();
 
-            $table->index(['category', 'display_order']);
+            $table->index(['categorie', 'ordre_affichage']);
         });
     }
 
@@ -31,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('skills');
+        Schema::dropIfExists('competences');
     }
 };

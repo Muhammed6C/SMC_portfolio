@@ -13,20 +13,21 @@ return new class extends Migration
     {
         Schema::create('experiences', function (Blueprint $table) {
             $table->id();
-            $table->string('role_title');
-            $table->string('company');
-            $table->string('location')->nullable();
-            $table->string('employment_type')->default('CDI'); // CDI, Freelance, Alternance
-            $table->date('start_date');
-            $table->date('end_date')->nullable();
-            $table->boolean('is_current')->default(false);
+            $table->string('titre_poste');
+            $table->string('entreprise');
+            $table->string('lieu')->nullable();
+            $table->string('type_contrat')->default('CDI');
+            $table->date('date_debut');
+            $table->date('date_fin')->nullable();
+            $table->boolean('en_cours')->default(false);
             $table->text('description')->nullable();
-            $table->jsonb('achievements')->nullable();
+            $table->jsonb('realisations')->nullable();
             $table->jsonb('technologies')->nullable();
-            $table->integer('display_order')->default(0);
-            $table->timestamps();
+            $table->integer('ordre_affichage')->default(0);
+            $table->timestamp('cree_le')->nullable();
+            $table->timestamp('mis_a_jour_le')->nullable();
 
-            $table->index(['display_order', 'start_date']);
+            $table->index(['ordre_affichage', 'date_debut']);
         });
     }
 
