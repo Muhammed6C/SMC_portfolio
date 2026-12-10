@@ -9,21 +9,26 @@ class Message extends Model
 {
     use HasFactory;
 
+    protected $table = 'messages';
+
+    public const CREATED_AT = 'cree_le';
+    public const UPDATED_AT = 'mis_a_jour_le';
+
     protected $fillable = [
-        'sender_name',
-        'sender_email',
-        'subject',
-        'content',
-        'ip_address',
-        'is_read',
-        'read_at',
+        'nom_expediteur',
+        'email_expediteur',
+        'sujet',
+        'contenu',
+        'adresse_ip',
+        'est_lu',
+        'lu_le',
     ];
 
     protected function casts(): array
     {
         return [
-            'is_read' => 'boolean',
-            'read_at' => 'datetime',
+            'est_lu' => 'boolean',
+            'lu_le' => 'datetime',
         ];
     }
 }

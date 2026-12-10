@@ -9,34 +9,39 @@ class Experience extends Model
 {
     use HasFactory;
 
+    protected $table = 'experiences';
+
+    public const CREATED_AT = 'cree_le';
+    public const UPDATED_AT = 'mis_a_jour_le';
+
     protected $fillable = [
-        'role_title',
-        'company',
-        'location',
-        'employment_type',
-        'start_date',
-        'end_date',
-        'is_current',
+        'titre_poste',
+        'entreprise',
+        'lieu',
+        'type_contrat',
+        'date_debut',
+        'date_fin',
+        'en_cours',
         'description',
-        'achievements',
+        'realisations',
         'technologies',
-        'display_order',
+        'ordre_affichage',
     ];
 
     protected function casts(): array
     {
         return [
-            'start_date' => 'date',
-            'end_date' => 'date',
-            'is_current' => 'boolean',
-            'achievements' => 'array',
+            'date_debut' => 'date',
+            'date_fin' => 'date',
+            'en_cours' => 'boolean',
+            'realisations' => 'array',
             'technologies' => 'array',
-            'display_order' => 'integer',
+            'ordre_affichage' => 'integer',
         ];
     }
 
     public function scopeChronological($query)
     {
-        return $query->orderBy('display_order')->orderBy('start_date', 'desc');
+        return $query->orderBy('ordre_affichage')->orderBy('date_debut', 'desc');
     }
 }

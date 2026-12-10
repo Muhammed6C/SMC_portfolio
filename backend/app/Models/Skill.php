@@ -9,27 +9,32 @@ class Skill extends Model
 {
     use HasFactory;
 
+    protected $table = 'competences';
+
+    public const CREATED_AT = 'cree_le';
+    public const UPDATED_AT = 'mis_a_jour_le';
+
     protected $fillable = [
-        'name',
-        'category',
-        'proficiency',
-        'icon_url',
-        'icon_path',
-        'display_order',
-        'is_visible',
+        'nom',
+        'categorie',
+        'niveau_maitrise',
+        'url_icone',
+        'chemin_icone',
+        'ordre_affichage',
+        'est_visible',
     ];
 
     protected function casts(): array
     {
         return [
-            'proficiency' => 'integer',
-            'display_order' => 'integer',
-            'is_visible' => 'boolean',
+            'niveau_maitrise' => 'integer',
+            'ordre_affichage' => 'integer',
+            'est_visible' => 'boolean',
         ];
     }
 
     public function scopeVisible($query)
     {
-        return $query->where('is_visible', true)->orderBy('display_order');
+        return $query->where('est_visible', true)->orderBy('ordre_affichage');
     }
 }
