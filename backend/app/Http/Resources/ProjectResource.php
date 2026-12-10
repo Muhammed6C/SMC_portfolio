@@ -14,19 +14,19 @@ class ProjectResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'title' => $this->title,
+            'titre' => $this->titre,
             'slug' => $this->slug,
-            'summary' => $this->summary,
+            'resume' => $this->resume,
             'description' => $this->description,
-            'thumbnail_url' => $this->thumbnail_url,
-            'demo_url' => $this->demo_url,
-            'github_url' => $this->github_url,
+            'url_miniature' => $this->url_miniature,
+            'url_demo' => $this->url_demo,
+            'url_github' => $this->url_github,
             'technologies' => $this->technologies ?? [],
-            'featured' => (bool) $this->featured,
-            'display_order' => (int) $this->display_order,
-            'is_published' => (bool) $this->is_published,
-            'created_at' => $this->created_at?->toIso8601String(),
-            'updated_at' => $this->updated_at?->toIso8601String(),
+            'mis_en_avant' => (bool) $this->mis_en_avant,
+            'ordre_affichage' => (int) $this->ordre_affichage,
+            'est_publie' => (bool) $this->est_publie,
+            'cree_le' => $this->cree_le?->toIso8601String(),
+            'mis_a_jour_le' => $this->mis_a_jour_le?->toIso8601String(),
         ];
     }
 }

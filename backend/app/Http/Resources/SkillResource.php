@@ -11,12 +11,12 @@ class SkillResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'name' => $this->name,
-            'category' => $this->category,
-            'proficiency' => (int) $this->proficiency,
-            'icon_url' => $this->icon_url,
-            'display_order' => (int) $this->display_order,
-            'is_visible' => (bool) $this->is_visible,
+            'nom' => $this->nom,
+            'categorie' => $this->categorie,
+            'niveau_maitrise' => (int) $this->niveau_maitrise,
+            'url_icone' => $this->url_icone,
+            'ordre_affichage' => (int) $this->ordre_affichage,
+            'est_visible' => (bool) $this->est_visible,
         ];
     }
 }
