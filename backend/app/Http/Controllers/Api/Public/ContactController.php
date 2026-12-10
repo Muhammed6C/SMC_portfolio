@@ -15,11 +15,11 @@ class ContactController extends Controller
     public function store(ContactMessageRequest $request): JsonResponse
     {
         $message = Message::create([
-            'sender_name' => $request->validated('sender_name'),
-            'sender_email' => $request->validated('sender_email'),
-            'subject' => $request->validated('subject'),
-            'content' => $request->validated('content'),
-            'ip_address' => $request->ip(),
+            'nom_expediteur' => $request->validated('nom_expediteur'),
+            'email_expediteur' => $request->validated('email_expediteur'),
+            'sujet' => $request->validated('sujet'),
+            'contenu' => $request->validated('contenu'),
+            'adresse_ip' => $request->ip(),
         ]);
 
         return response()->json([

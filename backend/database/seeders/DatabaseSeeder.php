@@ -23,8 +23,8 @@ class DatabaseSeeder extends Seeder
         User::firstOrCreate(
             ['email' => $email],
             [
-                'name' => 'Portfolio Administrator',
-                'password' => Hash::make($password),
+                'nom' => 'Portfolio Administrator',
+                'mot_de_passe' => Hash::make($password),
             ]
         );
     }

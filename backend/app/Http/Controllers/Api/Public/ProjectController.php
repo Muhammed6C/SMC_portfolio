@@ -11,7 +11,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 class ProjectController extends Controller
 {
     /**
-     * Liste des projets publiés (avec option de filtrage par featured).
+     * Liste des projets publiés (avec option de filtrage par mise en avant).
      */
     public function index(): AnonymousResourceCollection
     {

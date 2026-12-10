@@ -22,7 +22,7 @@ class ProjectController extends Controller
      */
     public function index(): AnonymousResourceCollection
     {
-        $projects = Project::orderBy('display_order')->orderBy('created_at', 'desc')->get();
+        $projects = Project::orderBy('ordre_affichage')->orderBy(Project::CREATED_AT, 'desc')->get();
 
         return ProjectResource::collection($projects);
     }
@@ -36,14 +36,13 @@ class ProjectController extends Controller
         
         // Génération automatique du slug si omis
         if (empty($data['slug'])) {
-            $data['slug'] = Str::slug($data['title']);
+            $data['slug'] = Str::slug($data['titre']);
         }
 
-        // Upload de l'image miniature vers Cloudflare R2
-        if ($request->hasFile('thumbnail')) {
-            $upload = $this->mediaStorage->upload($request->file('thumbnail'), 'projects');
-            $data['thumbnail_path'] = $upload['path'];
-            $data['thumbnail_url'] = $upload['url'];
+        if ($request->hasFile('miniature')) {
+            $upload = $this->mediaStorage->upload($request->file('miniature'), 'projects');
+            $data['chemin_miniature'] = $upload['path'];
+            $data['url_miniature'] = $upload['url'];
         }
 
         $project = Project::create($data);
@@ -72,18 +71,17 @@ class ProjectController extends Controller
         $data = $request->validated();
 
         if (empty($data['slug'])) {
-            $data['slug'] = Str::slug($data['title']);
+            $data['slug'] = Str::slug($data['titre']);
         }
 
-        if ($request->hasFile('thumbnail')) {
-            // Suppression de l'ancienne image sur R2 si existante
-            if ($project->thumbnail_path) {
-                $this->mediaStorage->delete($project->thumbnail_path);
+        if ($request->hasFile('miniature')) {
+            if ($project->chemin_miniature) {
+                $this->mediaStorage->delete($project->chemin_miniature);
             }
 
-            $upload = $this->mediaStorage->upload($request->file('thumbnail'), 'projects');
-            $data['thumbnail_path'] = $upload['path'];
-            $data['thumbnail_url'] = $upload['url'];
+            $upload = $this->mediaStorage->upload($request->file('miniature'), 'projects');
+            $data['chemin_miniature'] = $upload['path'];
+            $data['url_miniature'] = $upload['url'];
         }
 
         $project->update($data);
@@ -99,8 +97,8 @@ class ProjectController extends Controller
      */
     public function destroy(Project $project): JsonResponse
     {
-        if ($project->thumbnail_path) {
-            $this->mediaStorage->delete($project->thumbnail_path);
+        if ($project->chemin_miniature) {
+            $this->mediaStorage->delete($project->chemin_miniature);
         }
 
         $project->delete();
