@@ -7,9 +7,9 @@ export const SkillsManagerPage: React.FC = () => {
   const [skills, setSkills] = useState<Skill[]>([]);
   const [showModal, setShowModal] = useState<boolean>(false);
 
-  const [name, setName] = useState('');
-  const [category, setCategory] = useState('Backend');
-  const [proficiency, setProficiency] = useState(85);
+  const [nom, setNom] = useState('');
+  const [categorie, setCategorie] = useState('Backend');
+  const [niveauMaitrise, setNiveauMaitrise] = useState(85);
 
   const fetchSkills = async () => {
     try {
@@ -38,13 +38,13 @@ export const SkillsManagerPage: React.FC = () => {
     e.preventDefault();
     try {
       const formData = new FormData();
-      formData.append('name', name);
-      formData.append('category', category);
-      formData.append('proficiency', proficiency.toString());
+      formData.append('nom', nom);
+      formData.append('categorie', categorie);
+      formData.append('niveau_maitrise', niveauMaitrise.toString());
 
       await adminApi.createSkill(formData);
       setShowModal(false);
-      setName('');
+      setNom('');
       await fetchSkills();
     } catch (err) {
       alert('Erreur création');
@@ -79,13 +79,13 @@ export const SkillsManagerPage: React.FC = () => {
           <tbody className="divide-y divide-slate-800/60">
             {skills.map((s) => (
               <tr key={s.id} className="hover:bg-slate-800/30">
-                <td className="p-4 font-semibold text-white">{s.name}</td>
+                <td className="p-4 font-semibold text-white">{s.nom}</td>
                 <td className="p-4">
                   <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">
-                    {s.category}
+                    {s.categorie}
                   </span>
                 </td>
-                <td className="p-4 font-mono">{s.proficiency}%</td>
+                <td className="p-4 font-mono">{s.niveau_maitrise}%</td>
                 <td className="p-4 text-right">
                   <button
                     onClick={() => handleDelete(s.id)}
@@ -110,16 +110,16 @@ export const SkillsManagerPage: React.FC = () => {
                 <input
                   type="text"
                   required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  value={nom}
+                  onChange={(e) => setNom(e.target.value)}
                   className="w-full mt-1 p-2 bg-slate-950 border border-slate-800 rounded text-sm text-white"
                 />
               </div>
               <div>
                 <label className="text-xs text-slate-400">Catégorie</label>
                 <select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
+                  value={categorie}
+                  onChange={(e) => setCategorie(e.target.value)}
                   className="w-full mt-1 p-2 bg-slate-950 border border-slate-800 rounded text-sm text-white"
                 >
                   <option value="Frontend">Frontend</option>
@@ -130,13 +130,13 @@ export const SkillsManagerPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="text-xs text-slate-400">Maîtrise ({proficiency}%)</label>
+                <label className="text-xs text-slate-400">Maîtrise ({niveauMaitrise}%)</label>
                 <input
                   type="range"
                   min="10"
                   max="100"
-                  value={proficiency}
-                  onChange={(e) => setProficiency(Number(e.target.value))}
+                  value={niveauMaitrise}
+                  onChange={(e) => setNiveauMaitrise(Number(e.target.value))}
                   className="w-full mt-1"
                 />
               </div>

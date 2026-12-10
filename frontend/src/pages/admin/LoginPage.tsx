@@ -5,7 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [motDePasse, setMotDePasse] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -18,7 +18,7 @@ export const LoginPage: React.FC = () => {
     setSubmitting(true);
 
     try {
-      await login({ email, password });
+      await login({ email, mot_de_passe: motDePasse });
       navigate('/admin/dashboard');
     } catch (err: any) {
       setError(
@@ -70,8 +70,8 @@ export const LoginPage: React.FC = () => {
               <input
                 type="password"
                 required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                value={motDePasse}
+                onChange={(e) => setMotDePasse(e.target.value)}
                 placeholder="••••••••••••"
                 className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-lg text-white placeholder-slate-600 text-sm outline-none focus:border-indigo-500"
               />

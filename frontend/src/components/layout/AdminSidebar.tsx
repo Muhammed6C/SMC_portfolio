@@ -68,7 +68,7 @@ export const AdminSidebar: React.FC = () => {
 
         <div className="px-3 py-2 bg-slate-950/50 rounded-lg flex items-center justify-between">
           <div className="truncate">
-            <p className="text-xs font-medium text-white truncate">{user?.name || 'Admin'}</p>
+            <p className="text-xs font-medium text-white truncate">{user?.nom || 'Admin'}</p>
             <p className="text-[10px] text-slate-500 truncate">{user?.email}</p>
           </div>
           <button

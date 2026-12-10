@@ -18,7 +18,6 @@ const api = axios.create({
     'Accept': 'application/json',
     'Content-Type': 'application/json',
   },
-  withCredentials: true,
 });
 
 // Intercepteur pour injecter le Bearer token sur les requêtes protégées
@@ -79,7 +78,7 @@ export const publicApi = {
 // API Endpoints - Espace Administration (Sanctum)
 // =============================================================================
 export const adminApi = {
-  login: async (credentials: { email: string; password: string }): Promise<AuthResponse> => {
+  login: async (credentials: { email: string; mot_de_passe: string }): Promise<AuthResponse> => {
     const { data } = await api.post<AuthResponse>('/admin/login', credentials);
     return data;
   },

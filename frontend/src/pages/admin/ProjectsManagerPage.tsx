@@ -9,12 +9,12 @@ export const ProjectsManagerPage: React.FC = () => {
   const [showModal, setShowModal] = useState<boolean>(false);
   
   // Formulaire d'ajout
-  const [title, setTitle] = useState('');
-  const [summary, setSummary] = useState('');
+  const [titre, setTitre] = useState('');
+  const [resume, setResume] = useState('');
   const [techs, setTechs] = useState('');
-  const [demoUrl, setDemoUrl] = useState('');
-  const [githubUrl, setGithubUrl] = useState('');
-  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
+  const [urlDemo, setUrlDemo] = useState('');
+  const [urlGithub, setUrlGithub] = useState('');
+  const [miniatureFile, setMiniatureFile] = useState<File | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const fetchProjects = async () => {
@@ -47,25 +47,25 @@ export const ProjectsManagerPage: React.FC = () => {
     setSubmitting(true);
     try {
       const formData = new FormData();
-      formData.append('title', title);
-      formData.append('summary', summary);
-      formData.append('demo_url', demoUrl);
-      formData.append('github_url', githubUrl);
+      formData.append('titre', titre);
+      formData.append('resume', resume);
+      formData.append('url_demo', urlDemo);
+      formData.append('url_github', urlGithub);
       techs.split(',').map((t) => t.trim()).filter(Boolean).forEach((t) => {
         formData.append('technologies[]', t);
       });
-      if (thumbnailFile) {
-        formData.append('thumbnail', thumbnailFile);
+      if (miniatureFile) {
+        formData.append('miniature', miniatureFile);
       }
 
       await adminApi.createProject(formData);
       setShowModal(false);
-      setTitle('');
-      setSummary('');
+      setTitre('');
+      setResume('');
       setTechs('');
-      setDemoUrl('');
-      setGithubUrl('');
-      setThumbnailFile(null);
+      setUrlDemo('');
+      setUrlGithub('');
+      setMiniatureFile(null);
       await fetchProjects();
     } catch (err) {
       alert('Erreur lors de la création');
@@ -106,16 +106,16 @@ export const ProjectsManagerPage: React.FC = () => {
               {projects.map((proj) => (
                 <tr key={proj.id} className="hover:bg-slate-800/30 transition-colors">
                   <td className="p-4 flex items-center gap-3">
-                    {proj.thumbnail_url ? (
-                      <img src={proj.thumbnail_url} alt="" className="w-10 h-10 rounded object-cover" />
+                    {proj.url_miniature ? (
+                      <img src={proj.url_miniature} alt="" className="w-10 h-10 rounded object-cover" />
                     ) : (
                       <div className="w-10 h-10 rounded bg-slate-800 flex items-center justify-center text-slate-600">
                         <Code size={18} />
                       </div>
                     )}
                     <div>
-                      <span className="font-semibold text-white">{proj.title}</span>
-                      <p className="text-xs text-slate-500 line-clamp-1">{proj.summary}</p>
+                      <span className="font-semibold text-white">{proj.titre}</span>
+                      <p className="text-xs text-slate-500 line-clamp-1">{proj.resume}</p>
                     </div>
                   </td>
                   <td className="p-4">
@@ -159,8 +159,8 @@ export const ProjectsManagerPage: React.FC = () => {
                 <input
                   type="text"
                   required
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
+                  value={titre}
+                  onChange={(e) => setTitre(e.target.value)}
                   className="w-full mt-1 p-2 bg-slate-950 border border-slate-800 rounded text-sm text-white"
                 />
               </div>
@@ -169,8 +169,8 @@ export const ProjectsManagerPage: React.FC = () => {
                 <textarea
                   required
                   rows={2}
-                  value={summary}
-                  onChange={(e) => setSummary(e.target.value)}
+                  value={resume}
+                  onChange={(e) => setResume(e.target.value)}
                   className="w-full mt-1 p-2 bg-slate-950 border border-slate-800 rounded text-sm text-white"
                 />
               </div>
@@ -189,7 +189,7 @@ export const ProjectsManagerPage: React.FC = () => {
                 <input
                   type="file"
                   accept="image/*"
-                  onChange={(e) => setThumbnailFile(e.target.files?.[0] || null)}
+                  onChange={(e) => setMiniatureFile(e.target.files?.[0] || null)}
                   className="w-full mt-1 text-xs text-slate-400 file:mr-4 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:bg-slate-800 file:text-slate-200"
                 />
               </div>
