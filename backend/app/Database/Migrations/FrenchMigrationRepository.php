@@ -9,7 +9,7 @@ class FrenchMigrationRepository extends DatabaseMigrationRepository
     public function getRan()
     {
         return $this->table()
-            ->orderBy('lot', 'asc')
+            ->orderBy($this->batchColumn(), 'asc')
             ->orderBy('migration', 'asc')
             ->pluck('migration')
             ->all();
@@ -18,8 +18,8 @@ class FrenchMigrationRepository extends DatabaseMigrationRepository
     public function getMigrations($steps)
     {
         return $this->table()
-            ->where('lot', '>=', 1)
-            ->orderBy('lot', 'desc')
+            ->where($this->batchColumn(), '>=', 1)
+            ->orderBy($this->batchColumn(), 'desc')
             ->orderBy('migration', 'desc')
             ->limit($steps)
             ->get()
@@ -29,7 +29,7 @@ class FrenchMigrationRepository extends DatabaseMigrationRepository
     public function getMigrationsByBatch($batch)
     {
         return $this->table()
-            ->where('lot', $batch)
+            ->where($this->batchColumn(), $batch)
             ->orderBy('migration', 'desc')
             ->get()
             ->all();
@@ -38,7 +38,7 @@ class FrenchMigrationRepository extends DatabaseMigrationRepository
     public function getLast()
     {
         return $this->table()
-            ->where('lot', $this->getLastBatchNumber())
+            ->where($this->batchColumn(), $this->getLastBatchNumber())
             ->orderBy('migration', 'desc')
             ->get()
             ->all();
@@ -46,10 +46,12 @@ class FrenchMigrationRepository extends DatabaseMigrationRepository
 
     public function getMigrationBatches()
     {
+        $batchColumn = $this->batchColumn();
+
         return $this->table()
-            ->orderBy('lot', 'asc')
+            ->orderBy($batchColumn, 'asc')
             ->orderBy('migration', 'asc')
-            ->pluck('lot', 'migration')
+            ->pluck($batchColumn, 'migration')
             ->all();
     }
 
@@ -75,5 +77,14 @@ class FrenchMigrationRepository extends DatabaseMigrationRepository
             $table->string('migration');
             $table->integer('lot');
         });
+    }
+
+    private function batchColumn(): string
+    {
+        return $this->getConnection()
+            ->getSchemaBuilder()
+            ->hasColumn($this->table, 'lot')
+                ? 'lot'
+                : 'batch';
     }
 }
