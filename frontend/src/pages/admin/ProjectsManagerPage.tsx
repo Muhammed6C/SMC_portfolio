@@ -46,19 +46,14 @@ export const ProjectsManagerPage: React.FC = () => {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const formData = new FormData();
-      formData.append('titre', titre);
-      formData.append('resume', resume);
-      formData.append('url_demo', urlDemo);
-      formData.append('url_github', urlGithub);
-      techs.split(',').map((t) => t.trim()).filter(Boolean).forEach((t) => {
-        formData.append('technologies[]', t);
+      await adminApi.createProject({
+        titre,
+        resume,
+        url_demo: urlDemo,
+        url_github: urlGithub,
+        technologies: techs.split(',').map((technology) => technology.trim()).filter(Boolean),
+        miniature: miniatureFile,
       });
-      if (miniatureFile) {
-        formData.append('miniature', miniatureFile);
-      }
-
-      await adminApi.createProject(formData);
       setShowModal(false);
       setTitre('');
       setResume('');

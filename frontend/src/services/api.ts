@@ -1,11 +1,17 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { 
   Project, 
+  ProjectPayload,
   Skill, 
+  SkillPayload,
   Experience, 
+  ExperiencePayload,
   ContactMessagePayload, 
+  ContactMessageResponse,
   Message,
-  AuthResponse
+  AuthResponse,
+  LoginPayload,
+  User,
 } from '../types';
 
 /**
@@ -13,12 +19,31 @@ import {
  * Gère le baseURL, l'injection automatique du token Sanctum et la gestion des 401.
  */
 const api = axios.create({
+  // Laravel mounts routes/api.php at /api; include that suffix in VITE_API_BASE_URL in production.
   baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
   headers: {
     'Accept': 'application/json',
     'Content-Type': 'application/json',
   },
 });
+
+const toFormData = <T extends object>(payload: T): FormData => {
+  const formData = new FormData();
+
+  Object.entries(payload).forEach(([key, value]) => {
+    if (value === undefined) return;
+
+    if (Array.isArray(value)) {
+      value.forEach((item) => formData.append(`${key}[]`, String(item)));
+    } else if (typeof File !== 'undefined' && value instanceof File) {
+      formData.append(key, value);
+    } else {
+      formData.append(key, value === null ? '' : String(value));
+    }
+  });
+
+  return formData;
+};
 
 // Intercepteur pour injecter le Bearer token sur les requêtes protégées
 api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
@@ -68,8 +93,8 @@ export const publicApi = {
     return data.data;
   },
 
-  sendContactMessage: async (payload: ContactMessagePayload) => {
-    const { data } = await api.post('/v1/contact', payload);
+  sendContactMessage: async (payload: ContactMessagePayload): Promise<ContactMessageResponse> => {
+    const { data } = await api.post<ContactMessageResponse>('/v1/contact', payload);
     return data;
   },
 };
@@ -78,7 +103,7 @@ export const publicApi = {
 // API Endpoints - Espace Administration (Sanctum)
 // =============================================================================
 export const adminApi = {
-  login: async (credentials: { email: string; mot_de_passe: string }): Promise<AuthResponse> => {
+  login: async (credentials: LoginPayload): Promise<AuthResponse> => {
     const { data } = await api.post<AuthResponse>('/admin/login', credentials);
     return data;
   },
@@ -87,8 +112,8 @@ export const adminApi = {
     await api.post('/admin/logout');
   },
 
-  getMe: async () => {
-    const { data } = await api.get('/admin/me');
+  getMe: async (): Promise<{ user: User }> => {
+    const { data } = await api.get<{ user: User }>('/admin/me');
     return data;
   },
 
@@ -98,14 +123,16 @@ export const adminApi = {
     return data.data;
   },
 
-  createProject: async (formData: FormData): Promise<Project> => {
+  createProject: async (payload: ProjectPayload): Promise<Project> => {
+    const formData = toFormData(payload);
     const { data } = await api.post<{ data: Project }>('/admin/projects', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
     return data.data;
   },
 
-  updateProject: async (id: number, formData: FormData): Promise<Project> => {
+  updateProject: async (id: number, payload: ProjectPayload): Promise<Project> => {
+    const formData = toFormData(payload);
     formData.append('_method', 'PUT');
     const { data } = await api.post<{ data: Project }>(`/admin/projects/${id}`, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
@@ -123,14 +150,16 @@ export const adminApi = {
     return data.data;
   },
 
-  createSkill: async (formData: FormData): Promise<Skill> => {
+  createSkill: async (payload: SkillPayload): Promise<Skill> => {
+    const formData = toFormData(payload);
     const { data } = await api.post<{ data: Skill }>('/admin/skills', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
     return data.data;
   },
 
-  updateSkill: async (id: number, formData: FormData): Promise<Skill> => {
+  updateSkill: async (id: number, payload: SkillPayload): Promise<Skill> => {
+    const formData = toFormData(payload);
     formData.append('_method', 'PUT');
     const { data } = await api.post<{ data: Skill }>(`/admin/skills/${id}`, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
@@ -148,12 +177,12 @@ export const adminApi = {
     return data.data;
   },
 
-  createExperience: async (payload: Partial<Experience>): Promise<Experience> => {
+  createExperience: async (payload: ExperiencePayload): Promise<Experience> => {
     const { data } = await api.post<{ data: Experience }>('/admin/experiences', payload);
     return data.data;
   },
 
-  updateExperience: async (id: number, payload: Partial<Experience>): Promise<Experience> => {
+  updateExperience: async (id: number, payload: ExperiencePayload): Promise<Experience> => {
     const { data } = await api.put<{ data: Experience }>(`/admin/experiences/${id}`, payload);
     return data.data;
   },

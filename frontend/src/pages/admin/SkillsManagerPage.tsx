@@ -37,12 +37,11 @@ export const SkillsManagerPage: React.FC = () => {
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const formData = new FormData();
-      formData.append('nom', nom);
-      formData.append('categorie', categorie);
-      formData.append('niveau_maitrise', niveauMaitrise.toString());
-
-      await adminApi.createSkill(formData);
+      await adminApi.createSkill({
+        nom,
+        categorie,
+        niveau_maitrise: niveauMaitrise,
+      });
       setShowModal(false);
       setNom('');
       await fetchSkills();

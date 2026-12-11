@@ -110,7 +110,7 @@ export const ContactPage: React.FC = () => {
               <input
                 type="text"
                 name="sujet"
-                value={formData.sujet}
+                value={formData.sujet ?? ''}
                 onChange={handleChange}
                 placeholder="ex: Proposition d'opportunité Full-Stack / Mission"
                 className="w-full px-4 py-2.5 rounded-lg border border-[#D4D4D8] bg-white text-[#09090B] placeholder-[#A1A1AA] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm outline-none transition-colors dark:border-[#3F3F46] dark:bg-[#09090B] dark:text-white dark:placeholder-[#71717A]"
