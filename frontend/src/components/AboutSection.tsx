@@ -21,6 +21,7 @@ export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
   const [isDesktop, setIsDesktop] = useState(false);
   const [shouldAnimate, setShouldAnimate] = useState(false);
   const [hasEnteredViewport, setHasEnteredViewport] = useState(false);
+  const [isSceneActive, setIsSceneActive] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia('(min-width: 1024px)');
@@ -39,8 +40,9 @@ export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
   }, []);
 
   useEffect(() => {
-    if (!isDesktop) {
+    if (!shouldAnimate) {
       setHasEnteredViewport(false);
+      setIsSceneActive(false);
       return;
     }
 
@@ -49,11 +51,13 @@ export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
 
     if (!('IntersectionObserver' in window)) {
       setHasEnteredViewport(true);
+      setIsSceneActive(true);
       return;
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
+        setIsSceneActive(entry.isIntersecting);
         if (entry.isIntersecting) setHasEnteredViewport(true);
       },
       { rootMargin: '700px 0px' },
@@ -61,8 +65,9 @@ export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
     observer.observe(stage);
     return () => {
       observer.disconnect();
+      setIsSceneActive(false);
     };
-  }, [isDesktop]);
+  }, [isDesktop, shouldAnimate]);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -110,9 +115,9 @@ export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
       {isDesktop && (
         <div ref={canvasStageRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
           <div className="sticky top-0 h-screen">
-            {hasEnteredViewport && (
+            {shouldAnimate && hasEnteredViewport && (
               <Suspense fallback={<SceneFallback />}>
-                <AboutScene cameraState={cameraState} theme={theme} active />
+                <AboutScene cameraState={cameraState} theme={theme} active={isSceneActive} />
               </Suspense>
             )}
           </div>
