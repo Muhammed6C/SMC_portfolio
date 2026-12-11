@@ -57,6 +57,27 @@ return new class extends Migration
             'created_at' => 'cree_le',
             'updated_at' => 'mis_a_jour_le',
         ],
+        'experiences' => [
+            'role_title' => 'titre_poste',
+            'location' => 'lieu',
+            'employment_type' => 'type_contrat',
+            'start_date' => 'date_debut',
+            'end_date' => 'date_fin',
+            'is_current' => 'en_cours',
+            'achievements' => 'realisations',
+            'display_order' => 'ordre_affichage',
+            'created_at' => 'cree_le',
+            'updated_at' => 'mis_a_jour_le',
+        ],
+        'messages' => [
+            'sender_name' => 'nom_expediteur',
+            'sender_email' => 'email_expediteur',
+            'ip_address' => 'adresse_ip',
+            'is_read' => 'est_lu',
+            'read_at' => 'lu_le',
+            'created_at' => 'cree_le',
+            'updated_at' => 'mis_a_jour_le',
+        ],
     ];
 
     public function up(): void
