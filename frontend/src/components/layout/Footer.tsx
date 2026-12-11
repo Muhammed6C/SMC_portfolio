@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, Github, Gitlab, Linkedin, Moon, Sun } from 'lucide-react';
-import AsteroidBeltPlanet from '@/components/ui/asteroid-belt-planet';
 import type { BeltPlanetParams } from '@/components/ui/asteroid-belt-planet';
 import { useTheme } from '@/context/ThemeContext';
+
+const AsteroidBeltPlanet = lazy(() => import('@/components/ui/asteroid-belt-planet'));
 
 const SOCIAL_LINKS = [
   {
@@ -28,9 +29,11 @@ const SOCIAL_LINKS = [
 
 export const Footer: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
+  const footerRef = useRef<HTMLElement>(null);
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true
   );
+  const [shouldLoadPlanet, setShouldLoadPlanet] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');
@@ -38,6 +41,27 @@ export const Footer: React.FC = () => {
     sync();
     mq.addEventListener('change', sync);
     return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    const footer = footerRef.current;
+    if (!footer) return;
+
+    if (!('IntersectionObserver' in window)) {
+      setShouldLoadPlanet(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setShouldLoadPlanet(true);
+        observer.disconnect();
+      },
+      { rootMargin: '600px 0px' },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
   }, []);
 
   const planetParams = useMemo<Partial<BeltPlanetParams>>(
@@ -68,19 +92,39 @@ export const Footer: React.FC = () => {
   const planetHeight = isDesktop ? 'clamp(450px, 54svh, 560px)' : 'clamp(520px, 72svh, 620px)';
 
   return (
-    <footer className="relative border-t border-[#E4E4E7] bg-[#FAFAFA] text-[#09090B] transition-colors duration-300 dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#FAFAFA]">
-      <AsteroidBeltPlanet
-        height={planetHeight}
-        params={planetParams}
-        interactive
-        shatter
-        reform={8000}
-        aria-label="Pied de page interactif avec planète en orbite"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FAFAFA] via-[#FAFAFA]/80 to-transparent dark:from-[#09090B] dark:via-[#09090B]/80 md:bg-gradient-to-r md:from-[#FAFAFA]/95 md:via-[#FAFAFA]/55 md:to-transparent md:dark:from-[#09090B]/95 md:dark:via-[#09090B]/55"
-        />
+    <footer
+      ref={footerRef}
+      className="relative border-t border-[#E4E4E7] bg-[#FAFAFA] text-[#09090B] transition-colors duration-300 dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#FAFAFA]"
+    >
+      <div className="relative isolate w-full overflow-hidden" style={{ height: planetHeight }}>
+        {shouldLoadPlanet ? (
+          <Suspense
+            fallback={
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[#FAFAFA] dark:bg-[#09090B]"
+              />
+            }
+          >
+            <div className="absolute inset-0">
+              <AsteroidBeltPlanet
+                height="100%"
+                params={planetParams}
+                interactive
+                shatter
+                reform={8000}
+                aria-label="Pied de page interactif avec planète en orbite"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FAFAFA] via-[#FAFAFA]/80 to-transparent dark:from-[#09090B] dark:via-[#09090B]/80 md:bg-gradient-to-r md:from-[#FAFAFA]/95 md:via-[#FAFAFA]/55 md:to-transparent md:dark:from-[#09090B]/95 md:dark:via-[#09090B]/55"
+                />
+              </AsteroidBeltPlanet>
+            </div>
+          </Suspense>
+        ) : (
+          <div aria-hidden="true" className="absolute inset-0 bg-[#FAFAFA] dark:bg-[#09090B]" />
+        )}
 
         <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-between px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
           {/* Ligne supérieure : Monogramme + contrôle thème / haut de page */}
@@ -173,7 +217,7 @@ export const Footer: React.FC = () => {
             </div>
           </div>
         </div>
-      </AsteroidBeltPlanet>
+      </div>
     </footer>
   );
 };
