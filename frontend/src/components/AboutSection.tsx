@@ -1,70 +1,14 @@
-import React, { MutableRefObject, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Environment, Html, useGLTF, useProgress } from '@react-three/drei';
+import React, { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Box3, Object3D, Vector3 } from 'three';
+import { INITIAL_CAMERA, Theme, CameraState } from './AboutScene.types';
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Theme = 'light' | 'dark';
-type CameraState = { x: number; y: number; z: number; lookX: number; lookY: number; lookZ: number };
+const AboutScene = lazy(() => import('./AboutScene'));
 
-const INITIAL_CAMERA: CameraState = { x: 7.1, y: 3.2, z: 10, lookX: 2.65, lookY: 0.72, lookZ: 0 };
-
-const Loader: React.FC = () => {
-  const { progress } = useProgress();
-  return <Html center><div className="whitespace-nowrap border border-[#E4E4E7] bg-[#FAFAFA]/90 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#52525B] backdrop-blur dark:border-[#27272A] dark:bg-[#09090B]/90 dark:text-[#A1A1AA]">Chargement de la scène {Math.round(progress)}%</div></Html>;
-};
-
-const CameraRig: React.FC<{ state: MutableRefObject<CameraState> }> = ({ state }) => {
-  const { camera } = useThree();
-  const lookTarget = useMemo(() => new Vector3(), []);
-  useFrame(() => {
-    const next = state.current;
-    camera.position.set(next.x, next.y, next.z);
-    lookTarget.set(next.lookX, next.lookY, next.lookZ);
-    camera.lookAt(lookTarget);
-  });
-  return null;
-};
-
-/* Calibration: keep y = 0 for both models, then adjust these values after the first visual check. */
-const DESK_POSITION: [number, number, number] = [2.4, 0, 0];
-const DESK_SCALE = 1;
-const RACK_POSITION: [number, number, number] = [4.35, 0, 0.18];
-const RACK_SCALE = 0.82;
-
-const SceneModel: React.FC<{ url: string; position: [number, number, number]; scale: number }> = ({ url, position, scale }) => {
-  const { scene } = useGLTF(url);
-  const model = useMemo(() => {
-    const clone = scene.clone(true);
-    clone.updateMatrixWorld(true);
-    const bounds = new Box3().setFromObject(clone);
-    const center = bounds.getCenter(new Vector3());
-
-    // Each imported GLB is centered locally and placed on y = 0 before its
-    // scene-level position/scale is applied. This prevents floating assets.
-    clone.position.x -= center.x;
-    clone.position.y -= bounds.min.y;
-    clone.position.z -= center.z;
-    return clone;
-  }, [scene]);
-  return <group position={position} scale={scale}><primitive object={model as Object3D} /></group>;
-};
-
-const AboutScene: React.FC<{ cameraState: MutableRefObject<CameraState>; theme: Theme }> = ({ cameraState, theme }) => (
-  <Canvas frameloop="always" dpr={[1, 1.5]} shadows camera={{ position: [INITIAL_CAMERA.x, INITIAL_CAMERA.y, INITIAL_CAMERA.z], fov: 38 }} gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}>
-    <CameraRig state={cameraState} />
-    <ambientLight intensity={theme === 'dark' ? 0.38 : 0.58} />
-    <directionalLight castShadow position={[4, 6, 5]} intensity={theme === 'dark' ? 1.2 : 1.45} shadow-mapSize={[1024, 1024]} />
-    <pointLight position={[0.95, 1.35, 0.3]} color="#7DD3FC" intensity={theme === 'dark' ? 7 : 4.5} distance={4.5} decay={2} />
-    <Environment preset="city" />
-    <Suspense fallback={<Loader />}>
-      <SceneModel url="/models/computer_workspace_pack_-_free.glb" position={DESK_POSITION} scale={DESK_SCALE} />
-      <SceneModel url="/models/dumbbell_rack.glb" position={RACK_POSITION} scale={RACK_SCALE} />
-    </Suspense>
-  </Canvas>
+const SceneFallback: React.FC = () => (
+  <div className="h-full w-full animate-pulse bg-[#FAFAFA]/40 dark:bg-[#09090B]/40" />
 );
 
 export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
@@ -76,6 +20,7 @@ export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
   const cameraState = useRef<CameraState>({ ...INITIAL_CAMERA });
   const [isDesktop, setIsDesktop] = useState(false);
   const [shouldAnimate, setShouldAnimate] = useState(false);
+  const [hasEnteredViewport, setHasEnteredViewport] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia('(min-width: 1024px)');
@@ -92,6 +37,32 @@ export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
       motion.removeEventListener('change', update);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isDesktop) {
+      setHasEnteredViewport(false);
+      return;
+    }
+
+    const stage = canvasStageRef.current;
+    if (!stage) return;
+
+    if (!('IntersectionObserver' in window)) {
+      setHasEnteredViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setHasEnteredViewport(true);
+      },
+      { rootMargin: '700px 0px' },
+    );
+    observer.observe(stage);
+    return () => {
+      observer.disconnect();
+    };
+  }, [isDesktop]);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -136,7 +107,17 @@ export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
 
   return (
     <section ref={sectionRef} id="about" aria-labelledby="about-heading" className="relative z-10 border-t border-[#E4E4E7] dark:border-[#27272A] lg:min-h-[300vh]">
-      {isDesktop && <div ref={canvasStageRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0"><div className="sticky top-0 h-screen"><AboutScene cameraState={cameraState} theme={theme} /></div></div>}
+      {isDesktop && (
+        <div ref={canvasStageRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+          <div className="sticky top-0 h-screen">
+            {hasEnteredViewport && (
+              <Suspense fallback={<SceneFallback />}>
+                <AboutScene cameraState={cameraState} theme={theme} active />
+              </Suspense>
+            )}
+          </div>
+        </div>
+      )}
       <div className="flex min-h-screen items-center px-4 py-16 sm:px-6 lg:sticky lg:top-0 lg:px-8">
         <div className="relative z-10 mx-auto w-full max-w-7xl">
           <div className="relative min-h-[26rem] max-w-xl overflow-hidden rounded-2xl border border-[#E4E4E7]/80 bg-[#FAFAFA]/82 p-6 shadow-[0_16px_60px_rgba(9,9,11,0.08)] backdrop-blur-md dark:border-[#3F3F46]/80 dark:bg-[#09090B]/78 dark:shadow-[0_16px_60px_rgba(0,0,0,0.32)] sm:p-8 lg:h-[24rem] lg:w-[26rem] lg:min-h-0 lg:max-w-md">
@@ -166,6 +147,3 @@ export const AboutSection: React.FC<{ theme: Theme }> = ({ theme }) => {
     </section>
   );
 };
-
-useGLTF.preload('/models/computer_workspace_pack_-_free.glb');
-useGLTF.preload('/models/dumbbell_rack.glb');
