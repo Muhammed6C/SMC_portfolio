@@ -59,13 +59,13 @@ class FrenchMigrationRepository extends DatabaseMigrationRepository
     {
         $this->table()->insert([
             'migration' => $file,
-            'lot' => $batch,
+            $this->batchColumn() => $batch,
         ]);
     }
 
     public function getLastBatchNumber()
     {
-        return $this->table()->max('lot');
+        return $this->table()->max($this->batchColumn());
     }
 
     public function createRepository()
