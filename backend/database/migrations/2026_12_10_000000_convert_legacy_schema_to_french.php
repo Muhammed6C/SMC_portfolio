@@ -9,6 +9,8 @@ return new class extends Migration
     private const TABLE_RENAMES = [
         'users' => 'utilisateurs',
         'personal_access_tokens' => 'jetons_acces_personnels',
+        'projects' => 'projets',
+        'skills' => 'competences',
     ];
 
     private const COLUMN_RENAMES = [
@@ -28,6 +30,30 @@ return new class extends Migration
             'abilities' => 'permissions',
             'last_used_at' => 'derniere_utilisation_le',
             'expires_at' => 'expire_le',
+            'created_at' => 'cree_le',
+            'updated_at' => 'mis_a_jour_le',
+        ],
+        'projets' => [
+            'title' => 'titre',
+            'summary' => 'resume',
+            'thumbnail_path' => 'chemin_miniature',
+            'thumbnail_url' => 'url_miniature',
+            'demo_url' => 'url_demo',
+            'github_url' => 'url_github',
+            'featured' => 'mis_en_avant',
+            'display_order' => 'ordre_affichage',
+            'is_published' => 'est_publie',
+            'created_at' => 'cree_le',
+            'updated_at' => 'mis_a_jour_le',
+        ],
+        'competences' => [
+            'name' => 'nom',
+            'category' => 'categorie',
+            'proficiency' => 'niveau_maitrise',
+            'icon_url' => 'url_icone',
+            'icon_path' => 'chemin_icone',
+            'display_order' => 'ordre_affichage',
+            'is_visible' => 'est_visible',
             'created_at' => 'cree_le',
             'updated_at' => 'mis_a_jour_le',
         ],
