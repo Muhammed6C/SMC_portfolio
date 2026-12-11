@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://portfolio-backend-render.onrender.com/api/:path*"
+      "destination": "https://smc-portfolio.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
