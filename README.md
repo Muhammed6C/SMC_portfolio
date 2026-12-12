@@ -58,6 +58,8 @@ Pour activer l'envoi et le stockage des médias, configure les variables `R2_*` 
 
 En production, configure les variables secrètes directement sur les plateformes d'hébergement : `APP_KEY`, les paramètres de base de données, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `FRONTEND_URL` et les identifiants R2 si utilisés. Définis `APP_ENV=production` et `APP_DEBUG=false`. N'utilise pas les identifiants ou mots de passe locaux des fichiers d'exemple.
 
+Pour Neon, configure `DB_CONNECTION=pgsql` et `DATABASE_URL` (ou `DB_URL`) avec l'URL PostgreSQL fournie par Neon. Avec des variables séparées, configure `DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` et `DB_SSLMODE=require`.
+
 ## Sécurité
 
 - Ne pousse jamais les fichiers `.env` ; seuls les fichiers `.env.example` sont destinés au dépôt.
