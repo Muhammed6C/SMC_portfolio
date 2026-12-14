@@ -99,6 +99,8 @@ L'application possède deux grands ensembles de routes :
 
 Les composants publics partagent `Navbar` et `Footer`. Les pages administratives utilisent `AdminLayout`, `AdminSidebar` et `ProtectedRoute`.
 
+Sur la page d'accueil (`src/pages/Home.tsx`), `AboutSection` présente un récit en trois étapes. `AboutScene`, chargée à la demande, met en scène les modèles GLB du bureau et du rack ; elle adapte l'éclairage au thème et reste statique sur mobile ou lorsque la réduction des animations est activée. Un affichage de repli préserve le contenu si WebGL est indisponible.
+
 ### 3.3 Couche API frontend
 
 Le module `src/services/api.ts` expose un client Axios unique :
