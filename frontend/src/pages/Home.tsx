@@ -111,7 +111,13 @@ export const Home: React.FC = () => {
 
         timeline
           .to(title, { autoAlpha: 0.2, y: -42, duration: 1 }, 0)
-          .to(portrait, { scale: 0.7, xPercent: 21, y: -86, duration: 1 }, 0)
+          .to(portrait, {
+            scale: 0.74,
+            xPercent: 30,
+            y: 0,
+            transformOrigin: '50% 100%',
+            duration: 1,
+          }, 0)
           .to(description, { autoAlpha: 1, y: 0, duration: 0.45 }, 0.32)
           .to(descriptionItems, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.12 }, 0.46)
           .to(actions, { autoAlpha: 1, y: 0, duration: 0.42 }, 0.62)
@@ -133,7 +139,7 @@ export const Home: React.FC = () => {
   return (
     <div className="bg-[#FAFAFA] text-[#09090B] dark:bg-[#09090B] dark:text-[#FAFAFA]">
       <section ref={heroPinRef} className="mx-auto max-w-[1600px] px-4 pt-8 sm:px-6 lg:px-8">
-        <div ref={heroSceneRef} className="relative min-h-[570px] overflow-visible border-b border-[#E4E4E7] dark:border-[#27272A] lg:min-h-[703px] lg:overflow-hidden">
+        <div ref={heroSceneRef} className="relative min-h-[570px] overflow-visible border-b border-[#E4E4E7] dark:border-[#27272A] lg:min-h-[calc(100vh-6rem)] lg:overflow-visible">
           <div className="relative z-10 flex justify-center pt-24 sm:pt-16">
             <h1
               ref={heroTitleRef}
@@ -146,7 +152,7 @@ export const Home: React.FC = () => {
 
           <div
             ref={heroPortraitRef}
-            className="pointer-events-none relative z-20 mx-auto mt-4 w-full max-w-[580px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:max-w-[610px] lg:-translate-x-1/2"
+            className="pointer-events-none relative z-20 mx-auto mt-4 w-full max-w-[580px] lg:absolute lg:bottom-8 lg:left-1/2 lg:ml-8 lg:mt-0 lg:max-w-[min(610px,65vh)] lg:-translate-x-1/2"
           >
             <img
               src="/images/hero-portrait.png"
@@ -162,7 +168,7 @@ export const Home: React.FC = () => {
 
           <div
             ref={heroDescriptionRef}
-            className="relative z-30 mx-auto mt-8 w-full max-w-xl lg:absolute lg:left-0 lg:top-[30%] lg:mt-0 lg:w-[min(31rem,38%)] lg:-translate-y-1/2"
+            className="relative z-30 mx-auto mt-8 w-full max-w-xl lg:absolute lg:bottom-8 lg:left-0 lg:top-auto lg:mt-0 lg:w-[min(31rem,38%)] lg:translate-y-0"
           >
             <p
               ref={(node) => { if (node) heroDescriptionItemsRef.current[0] = node; }}
@@ -185,7 +191,10 @@ export const Home: React.FC = () => {
 
             <div ref={heroActionsRef} className="mt-8">
               <nav aria-label="Actions principales" className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Link to="/projects" className="text-link">
+                <Link
+                  to="/projects"
+                  className="inline-flex min-h-11 items-center gap-2 border border-[#09090B] bg-[#09090B] px-4 py-2.5 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#27272A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09090B] focus-visible:ring-offset-4 dark:border-[#09090B] dark:bg-[#09090B] dark:text-[#FAFAFA] dark:hover:bg-[#27272A] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-[#09090B]"
+                >
                   Voir mes projets <ArrowUpRight size={16} />
                 </Link>
                 <Link to="/contact" className="text-link text-[#52525B] dark:text-[#A1A1AA]">
@@ -197,7 +206,7 @@ export const Home: React.FC = () => {
 
           <div
             ref={heroSocialsRef}
-            className="relative z-10 mx-auto mt-6 flex w-fit items-center gap-6 lg:absolute lg:right-9 lg:top-1/2 lg:mt-0 lg:-translate-y-1/2 lg:flex-col lg:gap-6"
+            className="relative z-10 mx-auto mt-6 flex w-fit items-center gap-6 lg:absolute lg:-right-6 lg:top-1/2 lg:mt-0 lg:-translate-y-1/2 lg:flex-col lg:gap-6"
           >
             <a
               href="https://github.com"
